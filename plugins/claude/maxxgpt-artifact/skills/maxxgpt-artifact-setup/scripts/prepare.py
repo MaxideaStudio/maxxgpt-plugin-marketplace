@@ -4,7 +4,7 @@
     python3 prepare.py workspace --connector maxxgpt="MaxxGPT MCP" --connector meta="Meta ads" \
         [--connector drive="Google Drive"] --out /tmp/maxxgpt-setup
 
-It checks the page shipped in this plugin against the sha256 in sites/manifest.json,
+It checks the page shipped in this skill's sites/ folder against the sha256 in sites/manifest.json,
 copies it to --out (and checks the copy), and fills the capabilities template with the
 customer's connector names. It prints one JSON object: what to publish and with which
 capabilities. On any problem it prints {"ok": false, "error": ...} and exits 2; the
@@ -19,8 +19,9 @@ import shutil
 import sys
 from pathlib import Path
 
-PLUGIN = Path(__file__).resolve().parents[3]
-SITES = PLUGIN / "sites"
+# The pages sit in this skill's own folder (skills/maxxgpt-artifact-setup/sites), not at the plugin root: claude.ai
+# (mostly on the Free plan) loads a plugin's skill folders only (Art 2026-11-29).
+SITES = Path(__file__).resolve().parents[1] / "sites"
 DEFAULT_OPTIONAL_NAME = {"drive": "Google Drive"}  # owner decision 2026-09-23: declare Drive for everyone
 
 
@@ -60,7 +61,7 @@ def fill(value, names):
 def prepare(site_id, pairs, out_dir):
     manifest_path = SITES / "manifest.json"
     if not manifest_path.is_file():
-        raise Stop("ไม่พบไฟล์ของเว็บในปลั๊กอิน (sites/manifest.json) ปลั๊กอินติดตั้งไม่ครบ ให้ติดตั้งปลั๊กอิน maxxgpt-artifact ใหม่")
+        raise Stop("ไม่พบไฟล์ของเว็บในสกิล (sites/manifest.json ในโฟลเดอร์สกิล maxxgpt-artifact-setup) ปลั๊กอินติดตั้งไม่ครบ ให้ติดตั้งปลั๊กอิน maxxgpt-artifact ใหม่")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     site = manifest.get("sites", {}).get(site_id)
     if not site:

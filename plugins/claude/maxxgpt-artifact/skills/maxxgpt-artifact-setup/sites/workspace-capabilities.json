@@ -28,6 +28,7 @@
           "get_post_preview",
           "get_video_preview",
           "list_ad_accounts",
+          "list_advertiser_businesses",
           "list_page_posts",
           "list_pages",
           "search_interest",
@@ -46,6 +47,7 @@
           "ads_create_creative",
           "ads_creative_upload_media",
           "ads_get_ad_account_custom_audiences",
+          "ads_get_ad_accounts",
           "ads_get_ad_entities",
           "ads_get_ad_videos",
           "ads_get_datasets",
@@ -55,6 +57,8 @@
     ]
   },
   "db": {},
-  "sample": {},
+  "sample": {
+    "images": true
+  },
   "downloads": true
 }

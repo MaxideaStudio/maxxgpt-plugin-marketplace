@@ -3,10 +3,10 @@
   "sites": {
     "workspace": {
       "title": "MaxxGPT Workspace",
-      "version": "0.7.5",
+      "version": "0.10.0",
       "page": "workspace.html",
-      "sha256": "f4bbcc957a0c85328edbe823ca83e8822368f41e10fa04887cf25d8f9c9385ce",
-      "bytes": 1106917,
+      "sha256": "a11d7879b3a462545985aec9e01b61ace3c92e866afd1c73c9029d0046047b09",
+      "bytes": 1347577,
       "capabilities": "workspace-capabilities.json",
       "connectors": {
         "drive": {
@@ -36,6 +36,7 @@
             "get_post_preview",
             "get_video_preview",
             "list_ad_accounts",
+            "list_advertiser_businesses",
             "list_page_posts",
             "list_pages",
             "search_interest",
@@ -55,6 +56,7 @@
             "ads_create_creative",
             "ads_creative_upload_media",
             "ads_get_ad_account_custom_audiences",
+            "ads_get_ad_accounts",
             "ads_get_ad_entities",
             "ads_get_ad_videos",
             "ads_get_datasets",
