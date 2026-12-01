@@ -1,7 +1,7 @@
 # maxxgpt-ads
 
-ชุดเครื่องมือวิเคราะห์และวางแผนโฆษณา Meta (Facebook/Instagram) ผ่าน MaxxGPT — รวม 20 skill เข้าเป็น plugin เดียว ติดตั้งทีเดียวใช้ได้ครบ
-(กลุ่มวิเคราะห์ 15 ตัว ใช้ข้อมูลบัญชีโฆษณาผ่าน MaxxGPT · กลุ่มวางแผน 5 ตัวของ MaxideaStudio ทำงานจากข้อมูลที่ผู้ใช้ให้มา)
+ชุดเครื่องมือวิเคราะห์และวางแผนโฆษณา Meta (Facebook/Instagram) ผ่าน MaxxGPT — รวม 24 skill เข้าเป็น plugin เดียว ติดตั้งทีเดียวใช้ได้ครบ
+(กลุ่มวิเคราะห์ 15 ตัว + กลุ่มลงมือ 4 ตัวจาก 0.13.0 ใช้ข้อมูลบัญชีโฆษณาผ่าน MaxxGPT · กลุ่มวางแผน 5 ตัวของ MaxideaStudio ทำงานจากข้อมูลที่ผู้ใช้ให้มา)
 
 ## Skills
 
@@ -47,6 +47,15 @@ skill กลุ่มนี้ **ไม่เรียก MaxxGPT** (ชื่�
 | `maxxgpt-ad-spotlight` | โฆษณาแนะนำรายคืน — ควรปิด / ควรดัน / ครีเอทีฟเด่น แยกตามช่วงเวลา |
 | `maxxgpt-export-report` | ส่งออกรายงานผลโฆษณาแบบดิบ |
 
+### ลงมือจากข้อมูลจริง — เพิ่มใน 0.13.0
+
+| Skill | ทำอะไร | tool ของ MaxxGPT ที่ต้องมี |
+|-------|--------|---------------------------|
+| `maxxgpt-ads-autopilot` | ช่วยคิดเกณฑ์และตั้งงาน **Ad Autopilot** (ปิด · เพิ่มงบ · คัดลอก) จากตัวเลขจริงของบัญชี บันทึกแบบ "ซ้อม" ก่อนเสมอ | `autopilot_*` |
+| `maxxgpt-creative-fatigue` | หาโฆษณาที่ครีเอทีฟเริ่มล้า แล้วแนะนำรายตัว (อ่านอย่างเดียว) | `fatigue_report` · `get_delivery_status` |
+| `maxxgpt-post-booster-idea` | จัดอันดับโพสต์ organic ด้วย Post Spotlight แล้ววางแผนบูสต์ (อ่านอย่างเดียว) | `post_spotlight_*` · `get_page_business` ถ้ามี |
+| `maxxgpt-interest-finder` | เสนอ interest 5 ทางพร้อม id และขนาดกลุ่มจริงจาก Meta (อ่านอย่างเดียว) | `search_interest` · `suggest_interest` · `get_page_business` ถ้ามี |
+
 > **สกิลวิเคราะห์ทุกตัวรับ `job_id` ได้** — ถ้ามี `job_id` ของงานที่รันไว้แล้ว สกิลจะดึงผลนั้นมาวิเคราะห์ทันที
 > โดยไม่ยิงงานใหม่ (ประหยัดเวลา 1-5 นาทีต่อรอบ)
 
@@ -56,7 +65,7 @@ Plugin นี้ประกาศ connector 2 ตัวใน `.mcp.json` — �
 
 | Connector | URL | ใครใช้ | หมายเหตุ |
 |-----------|-----|--------|----------|
-| **MaxxGPT** (`maxxgpt`) | `https://mcp.maxxgpt.ai/mcp` | skill กลุ่มวิเคราะห์ทั้ง 15 ตัว | โดเมนเดิม `https://mcp-beta.maxxgpt.ai/mcp` ยังใช้แก้ขัดได้ แต่ควรย้ายมาโดเมนหลัก |
+| **MaxxGPT** (`maxxgpt`) | `https://mcp.maxxgpt.ai/mcp` | skill กลุ่มวิเคราะห์ 15 ตัว + กลุ่มลงมือ 4 ตัว | โดเมนเดิม `https://mcp-beta.maxxgpt.ai/mcp` ยังใช้แก้ขัดได้ แต่ควรย้ายมาโดเมนหลัก |
 | **Meta Ads** (`meta-ads`) | `https://mcp.facebook.com/ads` | `maxxgpt-facebook-ads-library-analyzer` ตัวเดียว (tool `ads_library_search`) | เพิ่มใน 0.8.0 · เป็น connector ของ Meta เอง · ไม่ล็อกอินก็ยังใช้ skill อื่นได้ครบ |
 
 > **หมายเหตุ:** skill กลุ่มวิเคราะห์ใช้ MaxxGPT ตัวเดียว ไม่แตะ Meta Ads / Google Drive (ตั้งแต่ 0.6.0) ·
@@ -76,14 +85,17 @@ Plugin นี้ประกาศ connector 2 ตัวใน `.mcp.json` — �
 - "ตัวไหนควรเพิ่มงบ" → `maxxgpt-rank-rising-stars`
 - "เทียบเมตริกโฆษณา / benchmark" → `maxxgpt-ad-metric-benchmark`
 - "โฆษณาแนะนำคืนนี้" → `maxxgpt-ad-spotlight`
-- "หา interest" / "อายุไหน เพศไหนคุ้ม" → ใช้แท็บ Interest Finder / Audience Heatmap ของ **MaxxGPT Workspace** (ปลั๊กอิน `maxxgpt-artifact`)
+- "หา interest" → `maxxgpt-interest-finder` (ในแชท) หรือแท็บ Interest Finder ของ **MaxxGPT Workspace** (ปลั๊กอิน `maxxgpt-artifact`)
+- "อายุไหน เพศไหนคุ้ม" → แท็บ Audience Heatmap ของ MaxxGPT Workspace
+- "ตั้งกฎ Autopilot" → `maxxgpt-ads-autopilot` · "ครีเอทีฟล้า" → `maxxgpt-creative-fatigue` · "โพสต์ไหนควรบูสต์" → `maxxgpt-post-booster-idea`
 
 ## เรื่องที่ตั้งใจไม่มีในชุดนี้
 
 **ไม่มี skill กลุ่ม "สร้าง/ยิงแอด" เลย** — `maxxgpt-meta-ad` (ยิงแอดทีละตัวจาก Google Drive) ถอดออกตั้งแต่ 0.3.0
 และ `maxxgpt-auto-creation-ads` (สร้างแอดอัตโนมัติตามตารางเวลา) ถอดออกที่ 0.6.0 ·
 ทั้งคู่ไม่ได้ถูกลบทิ้ง ยังอยู่ที่ `skill/maxxgpt-meta-ad/` และ `skill/maxxgpt-auto-creation-ads/` ของ repo
-(พร้อมไฟล์แพ็ก `.skill` แจกเดี่ยวได้) · ชุดนี้จึง **ไม่เขียนอะไรลงบัญชีโฆษณา** — มีแต่วิเคราะห์กับวางแผน
+(พร้อมไฟล์แพ็ก `.skill` แจกเดี่ยวได้) · ชุดนี้จึง **ไม่เขียนอะไรลงบัญชีโฆษณาโดยตรง** — ตัวเดียวที่บันทึกค่าได้คือ `maxxgpt-ads-autopilot` (0.13.0)
+ซึ่งเขียนแค่ค่าตั้ง Ad Autopilot ใน MaxxGPT ผ่าน `autopilot_update_settings` · งานใหม่บันทึกแบบซ้อมก่อนเสมอ · ไม่เรียก `autopilot_execute`
 
 **ไม่มี widget / การ์ด HTML** — ตั้งแต่ 0.6.0 ทุก skill ในชุดนี้ **ถามด้วยปุ่มตัวเลือกจาก tool `AskUserQuestion`**
 แล้ว **ตอบเป็นข้อความ + ตาราง markdown** เท่านั้น · ทุก skill มี **กฎเหล็กห้ามสร้าง widget/ฟอร์ม HTML** เขียนไว้ชัด — เรียก `AskUserQuestion` ไม่ได้จริง ๆ ค่อยถามเป็นข้อความแบบเลขข้อ (ไฟล์ `assets/*.html` และ `references/widget-spec.md` ถูกถอดออก
@@ -181,6 +193,17 @@ MaxxGPT V4 เริ่มนับ FREE TRIAL ตอนลูกค้าผู
 ให้ไปเชื่อม Meta และผูกบัญชีโฆษณาที่เว็บก่อน · **ห้ามบอกว่าแพ็กเกจหมดอายุ** และไม่ยิง tool อื่นต่อ · บัญชีที่หมดอายุจริงยังเป็น `SUBSCRIPTION_EXPIRED` เหมือนเดิม
 ใช้ได้กับ MaxxGPT MCP ทุกรุ่น (รุ่นที่ยังไม่ส่งรหัสนี้ = ไม่มีอะไรเปลี่ยน)
 
+## 0.13.0 — เพิ่ม 4 skill ที่ลองบน staging แล้ว (1 ธ.ค. 2569)
+
+`maxxgpt-ads-autopilot` · `maxxgpt-creative-fatigue` · `maxxgpt-post-booster-idea` · `maxxgpt-interest-finder` (ตารางกลุ่มลงมือด้านบน) ย้ายจาก
+`skills/maxxgpt-ads-staging/` (PR #856 ที่ปิดไว้) เข้าชุดจริง · รวม 24 skill ทั้ง Claude และ ChatGPT
+
+- ต้องใช้ MaxxGPT MCP ที่เปิด `autopilot_*` และ `post_spotlight_*` แล้ว (prod 1.46.2 เปิดตั้งแต่ 30 พ.ย. 2569 16:30) · `get_page_business` ยังปิดบน prod — สองตัวที่ใช้ถือเป็น "ถ้ามี" ทำงานต่อได้โดยไม่มีข้อมูลธุรกิจของเพจ
+- `maxxgpt-ads-autopilot`: ถามในการ์ดก่อนเปิด Autopilot ของบัญชี (`enabled: true` เฉพาะเมื่อผู้ใช้เลือกเปิด) · เกณฑ์อิงต้นทุนเป้าหมายของบัญชี ไม่ใช่จำนวนบาทตายตัว
+- `maxxgpt-interest-finder` ทำงานเหมือนแท็บ Interest Finder ของ Workspace แต่อยู่ในแชท (0.10.0 เคยถอด `maxxgpt-interest-explorer` ด้วยเหตุผลนี้ · รอบนี้ตัดสินให้มีทั้งสองทาง)
+- ข้ามเลข 0.12.0 เพราะชุด staging ใช้ไปแล้ว (`wip/156-plugin`)
+- skill เดิม 20 ตัวไม่เปลี่ยน
+
 ## Version
 
-0.11.2
+0.13.0

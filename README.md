@@ -47,14 +47,15 @@ codex plugin marketplace add MaxideaStudio/maxxgpt-plugin-marketplace
 
 ## ปลั๊กอิน
 
-### maxxgpt-ads 0.11.2
+### maxxgpt-ads 0.13.0
 
-ชุดเครื่องมือวิเคราะห์และวางแผนโฆษณา Meta (Facebook/Instagram) ผ่าน MaxxGPT — วิเคราะห์: ดูผลโฆษณาแยกรายหัวข้อ 6 หมวด, จัดอันดับโฆษณา 4 มุม, เทียบเมตริกกับค่ากลางบัญชี, โฆษณาแนะนำ และส่งออกรายงาน · วางแผน: วิเคราะห์ธุรกิจ-ลูกค้า-คู่แข่ง, ส่องโฆษณาคู่แข่งจาก Ads Library, แตก Content Angle, แกะภาพและวิดีโอโฆษณา
+ชุดเครื่องมือวิเคราะห์และวางแผนโฆษณา Meta (Facebook/Instagram) ผ่าน MaxxGPT — วิเคราะห์: ดูผลโฆษณาแยกรายหัวข้อ 6 หมวด, จัดอันดับโฆษณา 4 มุม, เทียบเมตริกกับค่ากลางบัญชี, โฆษณาแนะนำ, ครีเอทีฟล้า และส่งออกรายงาน · ตั้งงาน Ad Autopilot · เลือกโพสต์ที่ควรบูสต์ · หา interest · วางแผน: วิเคราะห์ธุรกิจ-ลูกค้า-คู่แข่ง, ส่องโฆษณาคู่แข่งจาก Ads Library, แตก Content Angle, แกะภาพและวิดีโอโฆษณา
 
-Claude 20 skill · ChatGPT 20 skill
+Claude 24 skill · ChatGPT 24 skill
 
 - `maxxgpt-ad-metric-benchmark`
 - `maxxgpt-ad-spotlight`
+- `maxxgpt-ads-autopilot`
 - `maxxgpt-analysis-leads`
 - `maxxgpt-analysis-message`
 - `maxxgpt-analysis-post-engagement`
@@ -64,17 +65,20 @@ Claude 20 skill · ChatGPT 20 skill
 - `maxxgpt-analyze-by-maxidea`
 - `maxxgpt-business-analyzer`
 - `maxxgpt-content-angle-ideas`
+- `maxxgpt-creative-fatigue`
 - `maxxgpt-export-report`
 - `maxxgpt-facebook-ads-library-analyzer`
 - `maxxgpt-image-breakdown`
+- `maxxgpt-interest-finder`
 - `maxxgpt-performance-analysis`
+- `maxxgpt-post-booster-idea`
 - `maxxgpt-rank-audience-growth`
 - `maxxgpt-rank-bottom-ads`
 - `maxxgpt-rank-rising-stars`
 - `maxxgpt-rank-top-ads`
 - `maxxgpt-video-breakdown`
 
-ChatGPT บนเว็บ: [`downloads/maxxgpt-ads-web-chatgpt.zip`](https://github.com/MaxideaStudio/maxxgpt-plugin-marketplace/raw/main/downloads/maxxgpt-ads-web-chatgpt.zip) — 21 skill (ชุดเดียวกับฝั่ง ChatGPT ไม่มี MCP ในตัว) เพิ่ม:
+ChatGPT บนเว็บ: [`downloads/maxxgpt-ads-web-chatgpt.zip`](https://github.com/MaxideaStudio/maxxgpt-plugin-marketplace/raw/main/downloads/maxxgpt-ads-web-chatgpt.zip) — 25 skill (ชุดเดียวกับฝั่ง ChatGPT ไม่มี MCP ในตัว) เพิ่ม:
 
 - `maxxgpt-install`
 
