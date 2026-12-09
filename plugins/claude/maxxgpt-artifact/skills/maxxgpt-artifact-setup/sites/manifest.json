@@ -3,10 +3,10 @@
   "sites": {
     "workspace": {
       "title": "MaxxGPT Workspace",
-      "version": "0.12.1",
+      "version": "0.12.2",
       "page": "workspace.html",
-      "sha256": "69a34fab2b7395455fc21971198d9484ca0644af46e9bd1bbb687f7a59e78190",
-      "bytes": 1402391,
+      "sha256": "88234c9e45c461e7ce63eb55677fa9423d455f42eca9acb5a205bb02837fe0eb",
+      "bytes": 1406552,
       "capabilities": "workspace-capabilities.json",
       "connectors": {
         "drive": {
