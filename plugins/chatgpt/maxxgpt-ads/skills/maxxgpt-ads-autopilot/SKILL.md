@@ -51,7 +51,7 @@ description: >-
 >
 > **รหัสที่ต้องรู้จัก (V4):** `NO_AD_ACCOUNT` (428) = ยังไม่ต่อ Meta / ยังไม่เลือกบัญชี → ให้ user เปิดเว็บ MaxxGPT ต่อ Meta แล้วเลือกบัญชี ·
 > `reason: OVER_QUOTA` = ผูกบัญชีโฆษณาหรือเพจเกินโควตาแพ็กเกจ (`ad_account_quota.over_quota` / `page_quota.over_quota`) → ให้ไปกด "จัดการบัญชี" ในเว็บเลือกตัวที่จะเก็บก่อน **อย่า retry** ·
-> `NOT_ENTITLED` (403) = แพ็กเกจไม่รวมฟีเจอร์ · `SUBSCRIPTION_EXPIRED` (403) = แพ็กเกจหมดอายุ → ให้ต่ออายุในเว็บ MaxxGPT (ล็อกอินใหม่ไม่ช่วย) · `TRIAL_NOT_STARTED` (403) = สมัครแล้วแต่ยังไม่เริ่มทดลองฟรี (ยังไม่ได้ผูกบัญชีโฆษณาในเว็บ) → บอกลูกค้าตาม `message` (ไทย) หรือ `message_en` (อังกฤษ) ตามภาษาที่คุย + ลิงก์ `url` — **ห้ามบอกว่าแพ็กเกจหมดอายุ และไม่ต้องให้ติดต่อทีมงาน** · `NO_SESSION` / `USER_NOT_FOUND` (401) = connector ไม่รู้จักผู้ใช้ → ให้เชื่อมต่อ connector MaxxGPT ใหม่ · `JOB_RUNNING_FOR_OTHER_ACCOUNT` = งานชนิดเดียวกันกำลังรันให้อีกบัญชีของ user นี้ รอจบก่อน · `JOB_NOT_FOUND` = `job_id` ไม่ใช่ของ user นี้
+> `NOT_ENTITLED` (403 · มี `code`) = แพ็กเกจไม่รวมฟีเจอร์แบบเดิม — ตอนนี้ตอบเฉพาะ tool ที่สร้างแคมเปญ / โฆษณา (tool ที่สกิลนี้ใช้ไม่ตอบรหัสนี้) · **403 ที่ไม่มี `code`** (มี `success: false` · `plan` · `message` · `message_en` · `url`) = แพ็กเกจปิดเมนูของ tool นั้น หรือปิดการใช้ MaxxGPT ผ่านแอป AI → บอกตาม `message` / `message_en` + ลิงก์ `url` แล้วหยุด **ห้ามลองซ้ำ** (ดูขั้น 0.0) · `SUBSCRIPTION_EXPIRED` (403) = แพ็กเกจหมดอายุ → ให้ต่ออายุในเว็บ MaxxGPT (ล็อกอินใหม่ไม่ช่วย) · `TRIAL_NOT_STARTED` (403) = สมัครแล้วแต่ยังไม่เริ่มทดลองฟรี (ยังไม่ได้ผูกบัญชีโฆษณาในเว็บ) → บอกลูกค้าตาม `message` (ไทย) หรือ `message_en` (อังกฤษ) ตามภาษาที่คุย + ลิงก์ `url` — **ห้ามบอกว่าแพ็กเกจหมดอายุ และไม่ต้องให้ติดต่อทีมงาน** · `NO_SESSION` / `USER_NOT_FOUND` (401) = connector ไม่รู้จักผู้ใช้ → ให้เชื่อมต่อ connector MaxxGPT ใหม่ · `JOB_RUNNING_FOR_OTHER_ACCOUNT` = งานชนิดเดียวกันกำลังรันให้อีกบัญชีของ user นี้ รอจบก่อน · `JOB_NOT_FOUND` = `job_id` ไม่ใช่ของ user นี้
 >
 > **รหัสของ Autopilot (หยุดแล้วอธิบาย ห้ามลองซ้ำเอง):** `PLAN_NOT_INCLUDED` (403 · หรือ `run_quota.included: false`) = แพ็กเกจไม่รวม Autopilot → ให้อัปเกรด (วิเคราะห์และให้ใบตั้งค่าได้ แต่บันทึก/ประเมินไม่ได้) ·
 > `SETTINGS_INVALID` = ไม่ได้บันทึก → แปล `issues[]` แก้ แล้วยืนยันใหม่ · `SETTINGS_VERSION_CONFLICT` = มีคนบันทึกระหว่างทาง → อ่านใหม่ บอกว่าใคร/เมื่อไหร่ (`updated_by` · `updated_at`) รวมใหม่ แล้วยืนยันใหม่ ·
@@ -65,15 +65,36 @@ description: >-
 **tool async:** `analysis_export_ads` / `daily_budget_snapshot` → poll `get_job` ตาม `poll_hint.poll_after_seconds` (บอกสั้น ๆ ว่ายังทำอยู่ **ห้ามจบ turn ระหว่างรอ**) ·
 `data` อาจเป็นสตริง JSON → parse ก่อน · export ชนิดเดียวกันซ้อน = `JOB_ALREADY_RUNNING` · `time_out` = ย่นช่วง · `autopilot_evaluate` ได้ `pending: true` + `job_id` = poll `get_job` ต่อ
 
+### 0.0 · เช็กเมนูของแพ็กเกจ — ก่อนถามอะไร ก่อนเรียก tool อื่น
+**tool แรกของสกิลนี้ทุกครั้ง = `get_account_info` แบบไม่ส่ง argument** (ยังไม่ต้องส่ง `ad_account_id` — เมนูเป็นของผู้ใช้ ไม่ใช่ของบัญชีโฆษณา) · เรียกก่อน `list_ad_accounts` และก่อนถามบัญชี / ช่วงเวลา / อะไรก็ตาม · ในแชทเดียวกันเรียกครั้งเดียวพอ
+สกิลนี้ดู 2 เมนู: **`autopilot`** (Ad Autopilot · อ่าน / บันทึก / ประเมินงาน ผ่าน `autopilot_*`) และ **`export_ads_report`** (Export Ads Report · ข้อมูลที่ใช้วิเคราะห์ ผ่าน `analysis_export_ads`)
+
+| ผลที่ได้ | ทำอย่างไร |
+|---|---|
+| `mcp_menus.autopilot` เป็น `true` | ทำงานเต็มเหมือนเดิม (`analysis_export_ads` / `daily_budget_snapshot` ใช้ร่วมกับ Ad Autopilot = เรียกได้แม้ 2 เมนูนั้นปิด) |
+| `autopilot` เป็น `false` (มีข้อความ) และ `export_ads_report` เป็น `true` | **บอกตั้งแต่ข้อความแรก** ด้วย `menu_messages.mcp_menus.autopilot.message` (ไทย) / `.message_en` (อังกฤษ) + ลิงก์ `.url` แล้วบอกว่าจะช่วยวิเคราะห์และทำใบตั้งค่าแบบซ้อมให้ไปกรอกเอง แต่บันทึกเข้าระบบไม่ได้ (แบบเดียวกับ `PLAN_NOT_INCLUDED`) → ทำขั้น 0–4 แล้วข้ามไปขั้น 8 (ใบตั้งค่า) · **ไม่เรียก `autopilot_*` ทุกตัว** (ขั้น 1 ข้ามสถานะ Autopilot / งานที่มีอยู่) · `daily_budget_snapshot` เรียกเฉพาะเมื่อ `mcp_menus.daily_budget` เป็น `true` — ไม่งั้นข้าม แล้วเขียน ⚠️ ว่าไม่รู้แบบงบ CBO / ABO |
+| `autopilot` และ `export_ads_report` เป็น `false` ทั้งคู่ (มีข้อความ) | **หยุดตั้งแต่ข้อความแรก** · บอกด้วย `menu_messages.mcp_menus.autopilot.message` / `.message_en` + ลิงก์ `.url` · ไม่ถามอะไร ไม่เรียก tool อื่น (ไม่มีข้อมูลให้วิเคราะห์) |
+| `get_account_info` เองตอบ 403 (มี `plan` + `message` ไม่มี `code` = แพ็กเกจนี้ใช้ MaxxGPT ผ่านแอป AI ไม่ได้ · หรือ `SUBSCRIPTION_EXPIRED` · `TRIAL_NOT_STARTED` · `ORG_INACTIVE`) | **หยุดทันที** · บอกตาม `message` / `message_en` + ลิงก์ `url` ถ้ามี · ไม่เรียก tool อื่น |
+| `NO_AD_ACCOUNT` (428) | คำตอบนี้มีช่องเมนูมาด้วย → เช็กเมนูตามแถวบนก่อน · เมนูเปิด = ทำต่อ (จะเจอบัญชีว่าง / เกินโควตาในขั้นถัดไป แล้วบอกให้ไปตั้งที่เว็บ) |
+| คำตอบไม่มีช่อง `mcp_menus` (MaxxGPT รุ่นก่อน) · เป็น `false` แต่ไม่มีข้อความใน `menu_messages.mcp_menus` | ทำแบบเดิม — เจอ `PLAN_NOT_INCLUDED` / 403 ของ `autopilot_*` ค่อยเปลี่ยนเป็นวิเคราะห์ + ใบตั้งค่าตามกล่องรหัสด้านบน · `analysis_export_ads` ตอบ 403 = หยุดตาม "403 กลางทาง" |
+
+`ad_account` ในคำตอบคือบัญชีที่เลือกไว้ในเว็บ · บัญชีของงานเป็นบัญชีนี้ = ใช้ผลนี้แทน `get_account_info` ในขั้น 0 ได้เลย · คนละบัญชี = เรียกใหม่พร้อม `ad_account_id`
+
+**เมนูที่ซ่อนบนเว็บ** — entry ใน `menu_messages.mcp_menus` มี `hidden: true` = เมนูนั้นซ่อนบนเว็บของแพ็กเกจนี้ · ข้อความของ `autopilot` (เมนูหลักที่ลูกค้าสั่ง) บอกได้ตามปกติแม้มี `hidden: true` · **เมนูอื่นที่ `hidden: true` (เช่น `export_ads_report`) ห้ามเอ่ยชื่อหรือพูดถึงเลย**
+
+**ข้อความต้องมาจาก MaxxGPT เท่านั้น** — ใช้ `message` / `message_en` / `url` ตามที่ได้ ห้ามแต่ง ย่อ หรือเติมเหตุผลเอง · ไม่พูดชื่อช่อง ชื่อ tool หรือรหัสของคำตอบกับผู้ใช้ · ห้ามทำงานของสกิลนี้ "แบบไม่ใช้ MaxxGPT" แทน
+
+**403 กลางทาง (เมนูที่แพ็กเกจปิด)** — tool ตอบ 403 ที่**ไม่มี `code`** (มี `success: false` · `plan` · `message` · `message_en` · `url`) = แพ็กเกจปิดเมนูของ tool นั้น · เกิดได้แม้ขั้นนี้บอกว่าเปิด (ทีมงานเพิ่งแก้แพ็กเกจระหว่างคุย มีผลภายใน ~30 วินาที) → บอกผู้ใช้ตาม `message` (ไทย) / `message_en` (อังกฤษ) + ลิงก์ `url` แล้วหยุดงานส่วนนั้น · **ห้ามลองซ้ำ ห้ามเรียก tool ตัวอื่นแทนเพื่ออ้อม**
+
 ### 0 · บัญชีและช่วงเวลา
 - `list_ad_accounts`: ว่าง / `over_quota` = ให้ไปตั้งที่เว็บแล้วหยุด · user บอกบัญชีมา = จับคู่ (ไม่เจอ = ยังไม่ได้ผูก ห้ามใช้บัญชีอื่นแทน) · บัญชีเดียว = ใช้เลย ·
   หลายบัญชี = ถาม "อยากให้ช่วยคิดงาน Autopilot ให้บัญชีโฆษณาไหน?" (ชื่อ + `act_…` · ตัว `is_active` บนสุดติด "(ที่เลือกไว้ในเว็บ)" · เกิน 4 = 3 ตัวแรก ที่เหลือพิมพ์เอง)
-- `get_account_info` (ครั้งเดียวต่อบัญชี): `currency` ไม่ใช่ `THB` = **Autopilot ใช้กับบัญชีนี้ไม่ได้** บอกทันที · `account_status` ≠ `1` (ไม่ใช่ `null`) = เตือนในหมายเหตุ
+- `get_account_info` (ครั้งเดียวต่อบัญชี · บัญชีเดียวกับขั้น 0.0 = ใช้ผลเดิม · คนละบัญชี = เรียกพร้อม `ad_account_id`): `currency` ไม่ใช่ `THB` = **Autopilot ใช้กับบัญชีนี้ไม่ได้** บอกทันที · `account_status` ≠ `1` (ไม่ใช่ `null`) = เตือนในหมายเหตุ
 - ถามพร้อมกัน (ถ้ายังไม่รู้): "อยากให้ดูข้อมูลย้อนหลังกี่วัน?" — 14 วัน (แนะนำ) / 7 / 30
 
 ### 1 · ภาพรวมบัญชี
 ดึงทีละตัว: `analysis_export_ads` ครึ่งแรก → ครึ่งหลัง (รวม = ทั้งช่วง) · `daily_budget_snapshot` (งบหน่วยย่อย ÷100 · แคมเปญมี `daily_budget` = CBO · ชุดมี = ABO) ·
-`autopilot_status` · `autopilot_get_settings` · (Meta) ชุดที่เปิดอยู่ + `created_time` + `optimization_goal`
+`autopilot_status` · `autopilot_get_settings` (ข้ามทั้งคู่ถ้าขั้น 0.0 บอกว่า Ad Autopilot ปิด) · (Meta) ชุดที่เปิดอยู่ + `created_time` + `optimization_goal`
 
 แสดงตามลำดับ:
 1. `ภาพรวมบัญชี · [ชื่อ] · [ช่วงวันที่]` + `ข้อมูลดึงเมื่อ [วันที่ เวลา]`

@@ -28,7 +28,7 @@ description: >-
 
 | Connector | URL | ใช้ทำอะไร |
 |---|---|---|
-| **MaxxGPT** | `https://mcp.maxxgpt.ai/mcp` | `list_pages` · `list_ad_accounts` · `search_interest` · `suggest_interest` · `list_page_posts` · `get_page_business` (ถ้ามี) · `analysis_message` / `analysis_purchase_meta` / `analysis_lead_ads` · `get_job` |
+| **MaxxGPT** | `https://mcp.maxxgpt.ai/mcp` | `get_account_info` · `list_pages` · `list_ad_accounts` · `search_interest` · `suggest_interest` · `list_page_posts` · `get_page_business` (ถ้ามี) · `analysis_message` / `analysis_purchase_meta` / `analysis_lead_ads` · `get_job` |
 
 ไม่มี connector นี้ = แจ้งผู้ใช้พร้อม URL แล้วหยุด · **ชื่อ tool อาจไม่ตรงเป๊ะ** → จับคู่จาก*ความสามารถ* ไม่ใช่ชื่อเป๊ะ ๆ
 
@@ -42,7 +42,7 @@ description: >-
 > **รหัสที่ต้องรู้จัก:** `NO_AD_ACCOUNT` (428) = ยังไม่ต่อ Meta / ยังไม่เลือกบัญชีในเว็บ (ค้น interest ไม่ได้) → ให้ไปตั้งในเว็บแล้วหยุด ·
 > `reason: OVER_QUOTA` = ผูกบัญชีหรือเพจเกินโควตาแพ็กเกจ → ให้ไปกด "จัดการบัญชี" ในเว็บ **อย่า retry** ·
 > `SUBSCRIPTION_EXPIRED` (403) = แพ็กเกจหมดอายุ → ต่ออายุในเว็บ · `TRIAL_NOT_STARTED` (403) = ยังไม่เริ่มทดลองฟรี → บอกตาม `message` (ไทย) / `message_en` + ลิงก์ `url` ห้ามบอกว่าแพ็กเกจหมดอายุ ·
-> `FREE_TRIAL_MCP_DISABLED` (403) = แพ็กเกจนี้ใช้ MaxxGPT ผ่านแอป AI ไม่ได้ → บอกตาม `message` / `message_en` + ลิงก์ `url` แล้ว**หยุด** ไม่ต้องเรียก tool อื่นต่อ ·
+> **403 ที่ไม่มี `code`** (มี `success: false` · `plan` · `message` · `message_en` · `url`) = แพ็กเกจปิดเมนูของ tool นั้น หรือปิดการใช้ MaxxGPT ผ่านแอป AI (เดิมรหัส `FREE_TRIAL_MCP_DISABLED`) → บอกตาม `message` / `message_en` + ลิงก์ `url` แล้ว**หยุด** **ห้ามลองซ้ำ** (ดูขั้น 0.0) ·
 > `NO_SESSION` / `USER_NOT_FOUND` (401) = ให้เชื่อมต่อ connector MaxxGPT ใหม่ · `reason: facebook_error` (424 จาก `search_interest` / `suggest_interest`) = Meta ตอบไม่สำเร็จ ข้ามคำนั้นแล้วค้นคำอื่นต่อ ·
 > ข้อความ `Rate limit reached …` = รอตามจำนวนวินาทีที่บอกแล้วทำต่อเอง
 
@@ -51,6 +51,7 @@ description: >-
 ## ผังการทำงาน · Flow
 
 ```
+0.0  get_account_info (เช็กเมนู · ปิด = หยุด)
 0  ข้อมูลสินค้า → list_pages + list_ad_accounts → ถามเพจ / บัญชี (การ์ดเดียว)
 1  เตรียมข้อมูลจริง: เพจ → get_page_business (ถ้ามี) + list_page_posts · บัญชี → analysis_* (async) → get_job
 2  ค้น interest: search_interest (คำอังกฤษ) → suggest_interest
@@ -58,6 +59,24 @@ description: >-
 ```
 
 ดึงข้อมูลขั้น 1 ให้เสร็จก่อนเขียนผล เพราะทาง 1 ต้องรู้ว่า interest ไหนแอดในบัญชีใช้อยู่แล้ว
+
+### ขั้น 0.0 · เช็กเมนูของแพ็กเกจ — ก่อนถามอะไร ก่อนเรียก tool อื่น
+
+**tool แรกของสกิลนี้ทุกครั้ง = `get_account_info` แบบไม่ส่ง argument** (ยังไม่ต้องส่ง `ad_account_id` — เมนูเป็นของผู้ใช้ ไม่ใช่ของบัญชีโฆษณา) · เรียกก่อนถามข้อมูลสินค้า / เพจ / บัญชี และก่อน `list_pages` / `list_ad_accounts` · ในแชทเดียวกันเรียกครั้งเดียวพอ
+เมนูของสกิลนี้ = **`interest_finder`** (Interest Finder) · อ่านช่อง `mcp_menus.interest_finder` แล้วตัดสินตามนี้:
+
+| ผลที่ได้ | ทำอย่างไร |
+|---|---|
+| `mcp_menus.interest_finder` เป็น `false` และมี `menu_messages.mcp_menus.interest_finder` | **หยุดตั้งแต่ข้อความแรก** · บอกผู้ใช้ด้วย `menu_messages.mcp_menus.interest_finder.message` (ไทย) หรือ `.message_en` (อังกฤษ) ตามภาษาที่คุย + ลิงก์ `.url` · ไม่ถามอะไร ไม่เรียก tool อื่น |
+| `get_account_info` เองตอบ 403 (มี `plan` + `message` ไม่มี `code` = แพ็กเกจนี้ใช้ MaxxGPT ผ่านแอป AI ไม่ได้ · หรือ `SUBSCRIPTION_EXPIRED` · `TRIAL_NOT_STARTED` · `ORG_INACTIVE`) | **หยุดทันที** · บอกตาม `message` / `message_en` + ลิงก์ `url` ถ้ามี · ไม่เรียก tool อื่น |
+| `NO_AD_ACCOUNT` (428) | คำตอบนี้มีช่องเมนูมาด้วย → เช็กเมนูตามแถวบนก่อน · เมนูเปิด = ทำต่อขั้น 0 (ค้น interest ต้องมีบัญชีที่เลือกในเว็บ → จะเจอบัญชีว่าง / เกินโควตา แล้วบอกให้ไปตั้งที่เว็บ) |
+| `mcp_menus.interest_finder` เป็น `true` · คำตอบไม่มีช่อง `mcp_menus` (MaxxGPT รุ่นก่อน) · เป็น `false` แต่ไม่มีข้อความใน `menu_messages.mcp_menus` | ทำต่อตามปกติ ไม่ต้องเล่าผลการตรวจ · tool ของเมนูตอบ 403 ค่อยหยุดตาม "403 กลางทาง" ข้างล่าง |
+
+**เมนูที่ซ่อนบนเว็บ** — entry ใน `menu_messages.mcp_menus` มี `hidden: true` = เมนูนั้นซ่อนบนเว็บของแพ็กเกจนี้ · เมนูหลักของสกิลนี้มี `hidden: true` = ยังบอกข้อความนั้นได้ตามปกติ (ลูกค้าสั่งฟีเจอร์นี้เอง ข้อความเท่ากับ 403 ที่จะเจอ) · **เมนูอื่นที่ `hidden: true` ห้ามเอ่ยชื่อหรือพูดถึงเลย**
+
+ — ใช้ `message` / `message_en` / `url` ตามที่ได้ ห้ามแต่ง ย่อ หรือเติมเหตุผลเอง · ไม่พูดชื่อช่อง ชื่อ tool หรือรหัสของคำตอบกับผู้ใช้ · ห้ามทำงานของสกิลนี้ "แบบไม่ใช้ MaxxGPT" แทน
+
+**403 กลางทาง (เมนูที่แพ็กเกจปิด)** — tool ตอบ 403 ที่**ไม่มี `code`** (มี `success: false` · `plan` · `message` · `message_en` · `url`) = แพ็กเกจปิดเมนูของ tool นั้น · เกิดได้แม้ขั้นนี้บอกว่าเปิด (ทีมงานเพิ่งแก้แพ็กเกจระหว่างคุย มีผลภายใน ~30 วินาที) → บอกผู้ใช้ตาม `message` (ไทย) / `message_en` (อังกฤษ) + ลิงก์ `url` แล้วหยุดงานส่วนนั้น · **ห้ามลองซ้ำ ห้ามเรียก tool ตัวอื่นแทนเพื่ออ้อม**
 
 ### ขั้น 0 · ต้องได้ 3 ข้อก่อนเริ่ม
 

@@ -204,6 +204,41 @@ MaxxGPT V4 เริ่มนับ FREE TRIAL ตอนลูกค้าผู
 - ข้ามเลข 0.12.0 เพราะชุด staging ใช้ไปแล้ว (`wip/156-plugin`)
 - skill เดิม 20 ตัวไม่เปลี่ยน
 
+## 0.14.0 — สกิลวางแผน 5 ตัวตรวจแพ็กเกจกับ MaxxGPT ก่อนเริ่ม (#990 ข้อ G6 · 14 ธ.ค. 2569)
+
+`maxxgpt-business-analyzer` · `maxxgpt-content-angle-ideas` · `maxxgpt-facebook-ads-library-analyzer` · `maxxgpt-image-breakdown` · `maxxgpt-video-breakdown`
+(AI ของลูกค้าทำงานเอง ไม่เรียก tool ของ MaxxGPT) เพิ่ม **ขั้นที่ 0**: เรียก `get_account_info` ก่อนเริ่มงาน
+- `skills.<key>` เป็น `false` (Admin ปิดสกิลนี้ของแพ็กเกจ / บัญชี · แท็บ MCP กลุ่ม "สกิลที่ทำงานด้วย AI ของลูกค้า") = หยุด บอกข้อความจาก MaxxGPT `menu_messages.skills.<key>.message` / `message_en`
+- 403 ทุกแบบ (รวม "ใช้งานผ่าน MCP" ปิด) = หยุด บอกตาม `message` / `message_en` + `url` · ยังไม่ต่อ connector MaxxGPT = บอกให้ต่อก่อน (**เดิม 5 ตัวนี้ใช้ได้โดยไม่ต้องต่อ MaxxGPT — ตั้งแต่รุ่นนี้ต้องต่อ**)
+- ไม่มีช่อง `skills` (MaxxGPT MCP ก่อน 1.49.0) / `NO_AD_ACCOUNT` = ทำงานต่อตามปกติ
+- ข้อจำกัด (Tester รับทราบ 14/12): ด่านอยู่ในไฟล์สกิล ลูกค้าที่แก้ไฟล์หรือสั่ง AI ให้ข้ามได้ · สกิลรุ่นก่อนหน้าที่ติดตั้งไว้ใช้ได้เหมือนเดิมจนกว่าจะอัปเดตปลั๊กอิน
+- skill อื่น 19 ตัวไม่เปลี่ยน (ถูกกั้นที่ tool ของ MaxxGPT อยู่แล้ว)
+
+## 0.15.0 — Creative Fatigue ใช้ลิงก์โพสต์จาก `fatigue_report` เลิกเรียก `analysis_export_ads` (#1018 · 17 ธ.ค. 2569)
+
+`maxxgpt-creative-fatigue`: ตัดขั้น "ลิงก์โพสต์" (`analysis_export_ads` → `get_job`) ออก · ลิงก์ใช้ `ads[].post_url` ที่ `fatigue_report` ส่งมาเอง (โหมด `job_id` ได้ `post_urls`) ·
+`null` / ไม่มีช่อง (รายงานที่รันก่อน MaxxGPT เพิ่มช่องนี้) = "ไม่พบลิงก์" · เอา `analysis_export_ads` ออกจากตาราง tool ของสกิล
+- เหตุผล: แพ็กเกจที่ปิดแถว Export Ads Report ในแท็บ MCP ต้องดึง export ผ่านแอป AI ไม่ได้จริง — MaxxGPT เอา Creative Fatigue ออกจากรายการใช้ร่วมของ `analysis_export_ads` แล้ว (เหลือ Ad Autopilot)
+- ต้องใช้ MaxxGPT MCP ที่มี `ads[].post_url` (หลัง 1.49.0) · MCP รุ่นก่อนหน้า = สกิลรุ่นนี้ได้รายงานครบแต่ทุกตัวเป็น "ไม่พบลิงก์"
+- สกิลรุ่น 0.14.0 ที่ยังไม่อัปเดต + แพ็กเกจปิด Export แต่เปิด Creative Fatigue = ขั้นลิงก์ได้ 403 ของ Export · รายงานยังได้แต่ไม่มีลิงก์ (รับได้ช่วงสั้น ๆ จนลูกค้าอัปเดต)
+- skill อื่น 23 ตัวไม่เปลี่ยน
+
+## 0.16.0 — สกิลที่ใช้ tool ของ MaxxGPT เช็กเมนูของแพ็กเกจตั้งแต่ข้อความแรก ก่อนถามผู้ใช้ (#1035 · 18 ธ.ค. 2569)
+
+เดิมสกิลถามบัญชี / ช่วงวัน (หรือเรียก tool อื่น) ก่อน แล้วค่อยเจอ 403 ของเมนูที่แพ็กเกจปิด — ลูกค้าต้องตอบคำถามเปล่า 1 รอบ
+19 สกิลเพิ่ม **ขั้น 0.0**: เรียก `get_account_info` แบบไม่ส่ง argument เป็น tool แรก แล้วอ่าน `mcp_menus.<key>` + ข้อความ `menu_messages.mcp_menus.<key>` (`message` / `message_en` / `url` ตัวเดียวกับ 403 ทุกตัวอักษร · MaxxGPT MCP 1.49.1)
+- เมนูหลักปิด = หยุดตั้งแต่ข้อความแรก บอกด้วยข้อความของ MaxxGPT + ลิงก์ · ไม่ถาม ไม่เรียก tool อื่น · `get_account_info` เองตอบ 403 = หยุดตามข้อความนั้น
+- รายเมนู: Ad Metric Benchmark · Ad Spotlight · Creative Fatigue · Interest Finder · Export Report (ดูแค่ `export_ads_report` แม้ Ad Autopilot เปิด) · Analysis 6 หมวด · Rank 4 ตัว
+- Post Booster Idea: `boost_post` ปิด = หยุด · Ad Metric Benchmark ปิด = ทำขั้น 1–4 บอกตั้งแต่ต้นว่าขั้น 5 ไม่มีต้นทุนจริงของบัญชี ไม่เรียก `ad_benchmark_overview` (ใช้ต้นทุนเป้าหมายของธุรกิจ / ถามผู้ใช้แทน)
+- Interest Finder / Post Booster Idea เดิมไม่เรียก `get_account_info` เลย → เพิ่ม · Ad Metric Benchmark เดิมถามบัญชีก่อนแล้วค่อยเรียก → ย้ายขึ้นก่อน
+- เมนูรวม Performance Analysis / Analyze by MaxideaStudio: ปุ่มเลือกหัวข้อแสดงเฉพาะหัวข้อที่เปิด + 1 บรรทัดบอกหัวข้อที่ใช้ไม่ได้ · ปิดหมด = บอกแล้วหยุด · ส่ง `job_id` ของหัวข้อที่ปิด = บอกข้อความของหัวข้อนั้น ไม่แสดงผล
+- Ads Autopilot: Autopilot เปิด = เต็มเหมือนเดิม · Autopilot ปิดแต่ Export เปิด = วิเคราะห์ + ใบตั้งค่าแบบซ้อมให้กรอกเอง (แบบ `PLAN_NOT_INCLUDED`) บอกตั้งแต่ต้นว่าบันทึกเข้าระบบไม่ได้ ไม่เรียก `autopilot_*` · ปิดทั้งคู่ = บอกแล้วหยุด
+- บัญชีโฆษณา: ผลของขั้น 0.0 คือบัญชีที่เลือกไว้ในเว็บ — งานใช้บัญชีนี้ = ไม่เรียกซ้ำ (จำนวนครั้งเท่าเดิม) · เปลี่ยนบัญชียังเรียก `get_account_info` พร้อม `ad_account_id` ตามกติกาเดิม
+- กล่องรหัส: แก้คำอธิบาย `NOT_ENTITLED` ที่ไม่ตรง + เพิ่ม "403 ที่ไม่มี `code`" (เมนูที่แพ็กเกจปิด → บอกตาม `message` / `url` ห้ามลองซ้ำ · เกิดได้แม้ `get_account_info` บอกว่าเปิด เมื่อทีมงานแก้แพ็กเกจระหว่างคุย) · Post Booster / Interest Finder เปลี่ยน `FREE_TRIAL_MCP_DISABLED` (รหัสเดิม) เป็นแบบเดียวกัน
+- เมนูที่ซ่อนบนเว็บ (`hidden: true` ใน entry): บอกได้เฉพาะเมนูหลักของสกิลที่ลูกค้าสั่งเอง · เมนูอื่นที่ซ่อนห้ามเอ่ยชื่อ (เมนูรวมไม่ใส่เป็นปุ่ม / ไม่อยู่ในบรรทัดหัวข้อที่ใช้ไม่ได้ · ทุกหัวข้อปิดและซ่อน = ข้อความกลาง `menu_messages.mcp_hidden` ไม่มีชื่อหัวข้อ · Post Booster ข้ามต้นทุนจริงเงียบ ๆ ถ้า Benchmark ซ่อน)
+- MaxxGPT MCP ที่ยังไม่มี `menu_messages.mcp_menus` (หรือไม่มี `mcp_menus`) = ทำงานแบบเดิม (403 ตอนเรียก tool ยังเป็นด่านสุดท้าย) · สกิลห้ามแต่งข้อความเอง
+- skill วางแผน 5 ตัวไม่เปลี่ยน
+
 ## Version
 
-0.13.0
+0.16.0
