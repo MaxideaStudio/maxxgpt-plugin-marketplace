@@ -30,7 +30,7 @@ description: >-
 
 | Connector | URL | ใช้ทำอะไร |
 |---|---|---|
-| **MaxxGPT** | `https://mcp.maxxgpt.ai/mcp` | `list_pages` · `list_page_posts` · `post_spotlight_get` · `post_spotlight_run` · `get_job` · `get_post_preview` · `list_ad_accounts` · `ad_benchmark_overview` · `search_interest` · `suggest_interest` · `get_dashboard_demographics` · `get_page_business` (ถ้ามี) |
+| **MaxxGPT** | `https://mcp.maxxgpt.ai/mcp` | `get_account_info` · `list_pages` · `list_page_posts` · `post_spotlight_get` · `post_spotlight_run` · `get_job` · `get_post_preview` · `list_ad_accounts` · `ad_benchmark_overview` · `search_interest` · `suggest_interest` · `get_dashboard_demographics` · `get_page_business` (ถ้ามี) |
 
 ไม่มี connector นี้ = แจ้งผู้ใช้พร้อม URL แล้วหยุด · **ไม่มี `post_spotlight_get`** = บอกว่า connector นี้ยังไม่เปิด Post Spotlight แล้วหยุด ·
 มี connector MaxxGPT มากกว่าหนึ่งตัว = ใช้ตัวที่มี `post_spotlight_get` และใช้**ตัวเดียวกันกับทุก tool** (เพจและบัญชีจะได้ตรงกัน)
@@ -45,7 +45,7 @@ description: >-
 > `reason: OVER_QUOTA` = ผูกเกินโควตาแพ็กเกจ → ให้ไปกด "จัดการบัญชี" ในเว็บ **อย่า retry** ·
 > `INSIGHTS_PERMISSION_REQUIRED` · `PAGE_PERMISSION_REQUIRED` · `META_TOKEN_INVALID` = ให้เชื่อม Facebook ใหม่ในเว็บ (อนุญาตทุกสิทธิ์ที่ขอ) แล้ว**หยุด** รันซ้ำไม่ช่วย · `META_RATE_LIMITED` = รอราว 1 นาทีแล้วค่อยรันใหม่ ·
 > `SUBSCRIPTION_EXPIRED` (403) = ต่ออายุแพ็กเกจในเว็บ · `TRIAL_NOT_STARTED` (403) = บอกตาม `message` / `message_en` + ลิงก์ `url` ห้ามบอกว่าแพ็กเกจหมดอายุ ·
-> `FREE_TRIAL_MCP_DISABLED` (403) = แพ็กเกจนี้ใช้ MaxxGPT ผ่านแอป AI ไม่ได้ → บอกตาม `message` / `message_en` + ลิงก์ `url` แล้ว**หยุด** ไม่ต้องเรียก tool อื่นต่อ ·
+> **403 ที่ไม่มี `code`** (มี `success: false` · `plan` · `message` · `message_en` · `url`) = แพ็กเกจปิดเมนูของ tool นั้น หรือปิดการใช้ MaxxGPT ผ่านแอป AI (เดิมรหัส `FREE_TRIAL_MCP_DISABLED`) → บอกตาม `message` / `message_en` + ลิงก์ `url` แล้ว**หยุด** **ห้ามลองซ้ำ** (ดูขั้น 0) ·
 > `NO_SESSION` / `USER_NOT_FOUND` (401) = ให้เชื่อมต่อ connector MaxxGPT ใหม่ · ข้อความ `Rate limit reached …` = รอตามที่บอกแล้วทำต่อเอง
 
 ---
@@ -53,12 +53,32 @@ description: >-
 ## ผังการทำงาน · Flow
 
 ```
+0  get_account_info (เช็กเมนู)  Post Booster ปิด = หยุด · Ad Metric Benchmark ปิด = บอกตั้งแต่ต้นว่าขั้น 5 ไม่มีต้นทุนจริงของบัญชี
 1  list_pages → ถามเพจ + ช่วงวัน                                   (ผู้ใช้ตัดสินใจ)
 2  list_page_posts (ไล่หน้า) + post_spotlight_get → จัดอันดับโพสต์ organic
 3  get_post_preview ผู้สมัคร 3–4 ตัว → แนะนำ 1–3 ตัว
 4  list_ad_accounts → ถามโพสต์ + เพดานงบ + บัญชี                    (ผู้ใช้ตัดสินใจ)
-5  ad_benchmark_overview → get_job · search_interest → suggest_interest → แผนโฆษณา (จบ skill)
+5  ad_benchmark_overview → get_job (ข้ามถ้า Benchmark ปิด) · search_interest → suggest_interest → แผนโฆษณา (จบ skill)
 ```
+
+## ขั้น 0 · เช็กเมนูของแพ็กเกจ — ก่อนถามอะไร ก่อนเรียก tool อื่น
+
+**tool แรกของสกิลนี้ทุกครั้ง = `get_account_info` แบบไม่ส่ง argument** (ยังไม่ต้องส่ง `ad_account_id` — เมนูเป็นของผู้ใช้ ไม่ใช่ของบัญชีโฆษณา) · เรียกก่อน `list_pages` และก่อนถามเพจ / ช่วงวัน / อะไรก็ตาม · ในแชทเดียวกันเรียกครั้งเดียวพอ
+สกิลนี้ดู 2 เมนู: **`boost_post`** (Post Booster · เมนูหลัก) และ **`ad_metric_benchmark`** (Ad Metric Benchmark · ต้นทุนจริงของบัญชีในขั้น 5)
+
+| ผลที่ได้ | ทำอย่างไร |
+|---|---|
+| `mcp_menus.boost_post` เป็น `false` และมี `menu_messages.mcp_menus.boost_post` | **หยุดตั้งแต่ข้อความแรก** · บอกผู้ใช้ด้วย `menu_messages.mcp_menus.boost_post.message` (ไทย) หรือ `.message_en` (อังกฤษ) ตามภาษาที่คุย + ลิงก์ `.url` · ไม่ถามอะไร ไม่เรียก tool อื่น |
+| `boost_post` เปิด แต่ `mcp_menus.ad_metric_benchmark` เป็น `false` และมีข้อความ | ทำขั้น 1–4 ตามปกติ · **บอกตั้งแต่ข้อความแรก** ด้วย `menu_messages.mcp_menus.ad_metric_benchmark.message` / `.message_en` (+ `url`) ว่าแผนขั้น 5 จะไม่มีต้นทุนจริงของบัญชี · ขั้น 5 **ไม่เรียก `ad_benchmark_overview`** — ใช้ทางสำรองเดิม (`target_cost_*` จาก `get_page_business` ถ้ามี · ไม่มี = ถามผู้ใช้ว่ารับต้นทุนต่อผลลัพธ์ได้เท่าไร) · entry `ad_metric_benchmark` มี `hidden: true` (เมนูนี้ซ่อนบนเว็บ) = **ไม่บอกข้อความนั้น ไม่เอ่ยชื่อเมนูนี้** · ข้ามข้อต้นทุนจริงในขั้น 5 เงียบ ๆ แล้วใช้ทางสำรอง |
+| `get_account_info` เองตอบ 403 (มี `plan` + `message` ไม่มี `code` = แพ็กเกจนี้ใช้ MaxxGPT ผ่านแอป AI ไม่ได้ · หรือ `SUBSCRIPTION_EXPIRED` · `TRIAL_NOT_STARTED` · `ORG_INACTIVE`) | **หยุดทันที** · บอกตาม `message` / `message_en` + ลิงก์ `url` ถ้ามี · ไม่เรียก tool อื่น |
+| `NO_AD_ACCOUNT` (428) | คำตอบนี้มีช่องเมนูมาด้วย → เช็กเมนูตามแถวบนก่อน · เมนูเปิด = ทำต่อ (บัญชีโฆษณาใช้ตอนขั้น 4–5 · จะเจอบัญชีว่าง / เกินโควตาในขั้น 4 แล้วบอกให้ไปตั้งที่เว็บ) |
+| เมนูเป็น `true` · คำตอบไม่มีช่อง `mcp_menus` (MaxxGPT รุ่นก่อน) · เป็น `false` แต่ไม่มีข้อความใน `menu_messages.mcp_menus` | ทำต่อตามปกติ ไม่ต้องเล่าผลการตรวจ · tool ตอบ 403 ค่อยหยุดตาม "403 กลางทาง" ข้างล่าง |
+
+**เมนูที่ซ่อนบนเว็บ** — entry ใน `menu_messages.mcp_menus` มี `hidden: true` = เมนูนั้นซ่อนบนเว็บของแพ็กเกจนี้ · เมนูหลัก `boost_post`มี `hidden: true` = ยังบอกข้อความนั้นได้ตามปกติ (ลูกค้าสั่งฟีเจอร์นี้เอง ข้อความเท่ากับ 403 ที่จะเจอ) · **เมนูอื่นที่ `hidden: true` ห้ามเอ่ยชื่อหรือพูดถึงเลย**
+
+ — ใช้ `message` / `message_en` / `url` ตามที่ได้ ห้ามแต่ง ย่อ หรือเติมเหตุผลเอง · ไม่พูดชื่อช่อง ชื่อ tool หรือรหัสของคำตอบกับผู้ใช้ · ห้ามทำงานของสกิลนี้ "แบบไม่ใช้ MaxxGPT" แทน
+
+**403 กลางทาง (เมนูที่แพ็กเกจปิด)** — tool ตอบ 403 ที่**ไม่มี `code`** (มี `success: false` · `plan` · `message` · `message_en` · `url`) = แพ็กเกจปิดเมนูของ tool นั้น · เกิดได้แม้ขั้นนี้บอกว่าเปิด (ทีมงานเพิ่งแก้แพ็กเกจระหว่างคุย มีผลภายใน ~30 วินาที) → บอกผู้ใช้ตาม `message` (ไทย) / `message_en` (อังกฤษ) + ลิงก์ `url` แล้วหยุดงานส่วนนั้น · **ห้ามลองซ้ำ ห้ามเรียก tool ตัวอื่นแทนเพื่ออ้อม**
 
 ## ขั้น 1 · เลือกเพจและช่วงวัน
 
@@ -127,7 +147,7 @@ description: >-
 ## ขั้น 5 · วางแผนโฆษณา (จบ skill)
 
 **ข้อมูลที่ใช้** (ส่ง `ad_account_id` ที่เลือกทุกตัวที่รับ)
-1. **ต้นทุนจริง:** `ad_benchmark_overview` (`date_start` = 30 วันก่อน · `date_end` = เมื่อวาน) → `job_id` → `get_job` จน `job_status: "success"` (~30 วิ) · `data` อาจเป็นสตริง JSON → parse · **เคยดึงบัญชีและช่วงเดียวกันในแชทนี้แล้ว = ใช้ผลเดิม**
+1. **ต้นทุนจริง** (ข้ามทั้งข้อถ้าขั้น 0 บอกว่า Ad Metric Benchmark ปิด → ไปใช้ทางสำรองในข้อย่อยที่ 2 · ไม่เรียก tool นี้)**:** `ad_benchmark_overview` (`date_start` = 30 วันก่อน · `date_end` = เมื่อวาน) → `job_id` → `get_job` จน `job_status: "success"` (~30 วิ) · `data` อาจเป็นสตริง JSON → parse · **เคยดึงบัญชีและช่วงเดียวกันในแชทนี้แล้ว = ใช้ผลเดิม**
    - เลือกแถวใน `OV[]` ที่ `Result_indicator` ตรงกับเป้าหมาย: ทักแชท = มี `messaging_conversation_started` · ยอดวิว = มี `thruplay` · เข้าเว็บ = มี `link_click` · ลีด = มี `lead` · ยอดซื้อ = มี `purchase` · เจอหลายแถว = แถวที่ `Spend` สูงสุด · ใช้ `Cost per result` เป็นต้นทุนต่อผลลัพธ์
    - ไม่มีแถวของเป้าหมายนั้น → ใช้ `target_cost_*` จาก `get_page_business` ถ้ามี · ไม่มี = ถามผู้ใช้ว่ารับต้นทุนต่อผลลัพธ์ได้เท่าไร แล้วคิดงบจากตัวนั้น (ทดสอบ 3–5 วัน) · บอกตรง ๆ ว่าบัญชียังไม่มีข้อมูลของเป้านี้
    - `get_page_business` (`page_id`) ถ้ามี tool นี้ — `target_cost_per_message` / `target_cost_per_lead` / `target_cost_per_purchase` = ต้นทุนสูงสุดที่ธุรกิจรับได้ (หน่วย `target_currency`) · มีค่า = ใช้คู่กับ benchmark ในเกณฑ์ปิด

@@ -60,7 +60,7 @@ Pull the full raw metric table, then answer whatever the user wants to compute f
 >
 > **รหัสที่ต้องรู้จัก (V4):** `NO_AD_ACCOUNT` (428) = ยังไม่ต่อ Meta / ยังไม่เลือกบัญชี → ให้ user เปิดเว็บ MaxxGPT ต่อ Meta แล้วเลือกบัญชี ·
 > `reason: OVER_QUOTA` = ผูกบัญชีโฆษณาหรือเพจเกินโควตาแพ็กเกจ (`ad_account_quota.over_quota` / `page_quota.over_quota`) → ให้ไปกด "จัดการบัญชี" ในเว็บเลือกตัวที่จะเก็บก่อน **อย่า retry** ·
-> `NOT_ENTITLED` (403) = แพ็กเกจไม่รวมฟีเจอร์ (tool ที่สกิลนี้ใช้ยังไม่มีตัวไหนตอบรหัสนี้) · `SUBSCRIPTION_EXPIRED` (403) = แพ็กเกจหมดอายุ → ให้ต่ออายุในเว็บ MaxxGPT (ล็อกอินใหม่ไม่ช่วย) · `TRIAL_NOT_STARTED` (403) = สมัครแล้วแต่ยังไม่เริ่มทดลองฟรี (ยังไม่ได้ผูกบัญชีโฆษณาในเว็บ) → บอกลูกค้าตาม `message` (ไทย) หรือ `message_en` (อังกฤษ) ตามภาษาที่คุย + ลิงก์ `url` — **ห้ามบอกว่าแพ็กเกจหมดอายุ และไม่ต้องให้ติดต่อทีมงาน** · `NO_SESSION` / `USER_NOT_FOUND` (401) = connector ไม่รู้จักผู้ใช้ → ให้เชื่อมต่อ connector MaxxGPT ใหม่ · `JOB_RUNNING_FOR_OTHER_ACCOUNT` = งานชนิดเดียวกันกำลังรันให้อีกบัญชีของ user นี้ รอจบก่อน · `JOB_NOT_FOUND` = `job_id` ไม่ใช่ของ user นี้
+> `NOT_ENTITLED` (403 · มี `code`) = แพ็กเกจไม่รวมฟีเจอร์แบบเดิม — ตอนนี้ตอบเฉพาะ tool ที่สร้างแคมเปญ / โฆษณา (tool ที่สกิลนี้ใช้ไม่ตอบรหัสนี้) · **403 ที่ไม่มี `code`** (มี `success: false` · `plan` · `message` · `message_en` · `url`) = แพ็กเกจปิดเมนูของ tool นั้น หรือปิดการใช้ MaxxGPT ผ่านแอป AI → บอกตาม `message` / `message_en` + ลิงก์ `url` แล้วหยุด **ห้ามลองซ้ำ** (ดูขั้น 0.0) · `SUBSCRIPTION_EXPIRED` (403) = แพ็กเกจหมดอายุ → ให้ต่ออายุในเว็บ MaxxGPT (ล็อกอินใหม่ไม่ช่วย) · `TRIAL_NOT_STARTED` (403) = สมัครแล้วแต่ยังไม่เริ่มทดลองฟรี (ยังไม่ได้ผูกบัญชีโฆษณาในเว็บ) → บอกลูกค้าตาม `message` (ไทย) หรือ `message_en` (อังกฤษ) ตามภาษาที่คุย + ลิงก์ `url` — **ห้ามบอกว่าแพ็กเกจหมดอายุ และไม่ต้องให้ติดต่อทีมงาน** · `NO_SESSION` / `USER_NOT_FOUND` (401) = connector ไม่รู้จักผู้ใช้ → ให้เชื่อมต่อ connector MaxxGPT ใหม่ · `JOB_RUNNING_FOR_OTHER_ACCOUNT` = งานชนิดเดียวกันกำลังรันให้อีกบัญชีของ user นี้ รอจบก่อน · `JOB_NOT_FOUND` = `job_id` ไม่ใช่ของ user นี้
 
 ---
 
@@ -74,8 +74,9 @@ Pull the full raw metric table, then answer whatever the user wants to compute f
 
 ### ทำตามนี้
 
+0. **`get_account_info` ก่อนเสมอ (ขั้น 0.0)** — เมนูของสกิลนี้ปิด = บอกตามข้อความแล้วหยุด ไม่เรียก `get_job`
 1. **`get_job(job_id)` ทันที** — `processing` ก็ poll ต่อตามขั้น 3 ปกติ
-2. **`get_account_info`** ยังต้องเรียก (1 ครั้งต่อ session ต่อบัญชี) เพื่อเอาสกุลเงิน + ชื่อบัญชีไปใส่หัวเรื่อง
+2. **`get_account_info`** ได้จากข้อ 0 แล้ว (บัญชีเดียวกัน = ไม่ต้องเรียกซ้ำ) เพื่อเอาสกุลเงิน + ชื่อบัญชีไปใส่หัวเรื่อง
 3. **เช็คว่าเป็นข้อมูลของสกิลนี้จริงไหม** — `function_name` ต้องเป็น `exportAds` · ไม่มีค่านี้ค่อยดูรูปร่าง: ชุด export ต้องเป็น **ก้อนตาราง 2D**
    (`data.ad` / `data.adset` / `data.campaign` เป็น **array ของ array** โดยแถวแรกคือหัวตาราง)
    → ตรง = แปลง 2D เป็นแถวตามขั้น 4 แล้วแสดงผลปกติ
@@ -136,13 +137,35 @@ Pull the full raw metric table, then answer whatever the user wants to compute f
 ## ผังการทำงาน · Flow
 
 ```
-0  list_ad_accounts → get_account_info ──► รู้ชื่อบัญชี + สกุลเงิน + โซนเวลา
+0  get_account_info (เช็กเมนู · ปิด = หยุด) → list_ad_accounts → get_account_info ถ้าเป็นบัญชีอื่น ──► รู้ชื่อบัญชี + สกุลเงิน + โซนเวลา
 1  ถามเลือกช่วงเวลา ด้วย AskUserQuestion  ◄── ข้ามได้ถ้า user บอกช่วงมาแล้ว
 2  analysis_export_ads(date_start, date_end) ──► { job_id, code }
 3  วนเรียก get_job จนกว่า job_status = success ◄── ตาม poll_hint ห้ามจบ turn
 4  แปลง 2D → แถว + ตัดข้อมูล
 5  พิมพ์สรุป + ตาราง markdown             ──► อยู่ต่อเพื่อตอบ/คำนวณจากตัวเลขชุดเดิม
 ```
+
+### ขั้น 0.0 · เช็กเมนูของแพ็กเกจ — ก่อนถามอะไร ก่อนเรียก tool อื่น
+
+**tool แรกของสกิลนี้ทุกครั้ง = `get_account_info` แบบไม่ส่ง argument** (ยังไม่ต้องส่ง `ad_account_id` — เมนูเป็นของผู้ใช้ ไม่ใช่ของบัญชีโฆษณา) · เรียกก่อน `list_ad_accounts` และก่อนถามบัญชี / ช่วงเวลา / อะไรก็ตาม · มี `job_id` มาก็ทำข้อนี้ก่อน `get_job` · ในแชทเดียวกันเรียกครั้งเดียวพอ
+เมนูของสกิลนี้ = **`export_ads_report`** (Export Ads Report) · อ่านช่อง `mcp_menus.export_ads_report` แล้วตัดสินตามนี้:
+
+| ผลที่ได้ | ทำอย่างไร |
+|---|---|
+| `mcp_menus.export_ads_report` เป็น `false` และมี `menu_messages.mcp_menus.export_ads_report` | **หยุดตั้งแต่ข้อความแรก** · บอกผู้ใช้ด้วย `menu_messages.mcp_menus.export_ads_report.message` (ไทย) หรือ `.message_en` (อังกฤษ) ตามภาษาที่คุย + ลิงก์ `.url` · ไม่ถามอะไร ไม่เรียก tool อื่น |
+| `get_account_info` เองตอบ 403 (มี `plan` + `message` ไม่มี `code` = แพ็กเกจนี้ใช้ MaxxGPT ผ่านแอป AI ไม่ได้ · หรือ `SUBSCRIPTION_EXPIRED` · `TRIAL_NOT_STARTED` · `ORG_INACTIVE`) | **หยุดทันที** · บอกตาม `message` / `message_en` + ลิงก์ `url` ถ้ามี · ไม่เรียก tool อื่น |
+| `NO_AD_ACCOUNT` (428) | คำตอบนี้มีช่องเมนูมาด้วย → เช็กเมนูตามแถวบนก่อน · เมนูเปิด = ทำต่อ (จะเจอบัญชีว่าง / เกินโควตาในขั้นถัดไป แล้วบอกให้ไปตั้งที่เว็บ) |
+| `mcp_menus.export_ads_report` เป็น `true` · คำตอบไม่มีช่อง `mcp_menus` (MaxxGPT รุ่นก่อน) · เป็น `false` แต่ไม่มีข้อความใน `menu_messages.mcp_menus` | ทำต่อตามปกติ ไม่ต้องเล่าผลการตรวจ · tool ของเมนูตอบ 403 ค่อยหยุดตาม "403 กลางทาง" ข้างล่าง |
+
+**ดูแค่ `export_ads_report`** — แม้ Ad Autopilot เปิด (ซึ่งทำให้ MaxxGPT ยังยอมให้เรียก `analysis_export_ads` เพราะใช้ร่วมกัน) เมนูนี้ปิด = หยุดตั้งแต่ต้นตามแถวแรก ให้ตรงกับเมนู Export Ads Report บนเว็บ
+
+ผลที่ได้เก็บไว้ — `ad_account` ในคำตอบคือบัญชีที่เลือกไว้ในเว็บ · บัญชีของงานเป็นบัญชีนี้ = ใช้ผลนี้ได้เลย ไม่ต้องเรียกซ้ำ · คนละบัญชี = เรียก `get_account_info` ใหม่พร้อม `ad_account_id` (สกุลเงิน / โซนเวลาเป็นของบัญชีนั้น)
+
+**เมนูที่ซ่อนบนเว็บ** — entry ใน `menu_messages.mcp_menus` มี `hidden: true` = เมนูนั้นซ่อนบนเว็บของแพ็กเกจนี้ · เมนูหลักของสกิลนี้มี `hidden: true` = ยังบอกข้อความนั้นได้ตามปกติ (ลูกค้าสั่งฟีเจอร์นี้เอง ข้อความเท่ากับ 403 ที่จะเจอ) · **เมนูอื่นที่ `hidden: true` ห้ามเอ่ยชื่อหรือพูดถึงเลย**
+
+ — ใช้ `message` / `message_en` / `url` ตามที่ได้ ห้ามแต่ง ย่อ หรือเติมเหตุผลเอง · ไม่พูดชื่อช่อง ชื่อ tool หรือรหัสของคำตอบกับผู้ใช้ · ห้ามทำงานของสกิลนี้ "แบบไม่ใช้ MaxxGPT" แทน
+
+**403 กลางทาง (เมนูที่แพ็กเกจปิด)** — tool ตอบ 403 ที่**ไม่มี `code`** (มี `success: false` · `plan` · `message` · `message_en` · `url`) = แพ็กเกจปิดเมนูของ tool นั้น · เกิดได้แม้ขั้นนี้บอกว่าเปิด (ทีมงานเพิ่งแก้แพ็กเกจระหว่างคุย มีผลภายใน ~30 วินาที) → บอกผู้ใช้ตาม `message` (ไทย) / `message_en` (อังกฤษ) + ลิงก์ `url` แล้วหยุดงานส่วนนั้น · **ห้ามลองซ้ำ ห้ามเรียก tool ตัวอื่นแทนเพื่ออ้อม**
 
 ### ขั้น 0 · รู้ก่อนว่าบัญชีไหน
 
@@ -158,7 +181,7 @@ Pull the full raw metric table, then answer whatever the user wants to compute f
 
 บัญชีที่ได้คือ `ad_account_id` ของงานนี้ — **ส่งค่าเดียวกันให้ทุก tool ของ MaxxGPT ในสกิลนี้** (ยกเว้น `get_job`) · ไม่เปลี่ยนบัญชีที่เลือกไว้ในเว็บ · user ขอเปลี่ยนบัญชีกลางทาง = ทำ 0.2 ใหม่ด้วยบัญชีนั้น
 
-**0.2 · `get_account_info`** พร้อม `ad_account_id` จาก 0.1 — เรียก**หนึ่งครั้งต่อ session ต่อบัญชี** เก็บ ชื่อบัญชี / `act_…` / สกุลเงิน / โซนเวลา
+**0.2 · `get_account_info`** ของบัญชีจาก 0.1 — **บัญชีเดียวกับ `ad_account.id` ที่ได้ในขั้น 0.0 = ใช้ผลเดิม ไม่ต้องเรียกซ้ำ** · คนละบัญชี = เรียกใหม่พร้อม `ad_account_id` · เรียก**หนึ่งครั้งต่อ session ต่อบัญชี** เก็บ ชื่อบัญชี / `act_…` / สกุลเงิน / โซนเวลา
 
 tool คืน `{ success, ad_account, page }` — ที่ต้องหยิบไปใช้:
 

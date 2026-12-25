@@ -607,6 +607,11 @@ body {
 .mx-help-btn { display: inline-flex; align-items: center; gap: 6px; }
 .mx-help-btn svg { width: 14px; height: 14px; }
 .mx-help-menu .mx-menu-id { font-family: inherit; }
+/* MaxxGPT #1034: ตรวจอีกครั้ง in the Help menu says it is checking (spinner, readable, not greyed out like an unusable item) */
+.mx-help-menu .mx-recheck .mx-menu-name { display: inline-flex; align-items: center; gap: 6px; }
+.mx-help-menu .mx-recheck .spinner { width: 12px; height: 12px; border-width: 1.5px; flex: none; }
+.mx-help-menu .mx-recheck:disabled { cursor: progress; }
+.mx-help-menu .mx-recheck:disabled .mx-menu-name { color: var(--muted); }
 
 .mx-tabs {
   display: flex;
@@ -666,6 +671,8 @@ body {
 }
 .mx-gate-box h2 { font-family: var(--f-display); font-size: var(--t-xl); font-weight: 600; margin: 0; }
 .mx-gate-box p { margin: 0; color: var(--ink-2); }
+/* MaxxGPT #1019: the feature's name in a lock heading stays on one line ("Ad / Launcher" broke in two) */
+.mx-gate-box h2 .mx-nowrap { white-space: nowrap; }
 .mx-gate-box > .btn, .mx-gate-box > .mx-gate-actions { margin-top: 6px; }
 .mx-gate-icon { width: 30px; height: 30px; color: var(--faint); }
 .mx-gate-wait { gap: 12px; padding: 0; border: 0; background: transparent; box-shadow: none; }
@@ -794,6 +801,8 @@ body {
 .mx-phrase { padding: 1px 6px; border-radius: var(--r-sm); background: var(--surface-2); font-family: var(--f-mono); font-size: var(--t-xs); }
 .mx-dialog h3 { margin: 4px 0 0; font-size: var(--t-sm); font-weight: 600; }
 .mx-gate-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); }
+/* MaxxGPT #1019 (mock TASK1019_img3): a link button in a lock box looks like the buttons beside it (no underline) */
+.mx-gate-actions a.btn { text-decoration: none; }
 
 /* ---------- reskin 2026-09-28: centered tabs with icons, shared page header, account bar ---------- */
 /* auto margins centre the tabs yet collapse to 0 when the strip overflows, so every tab stays reachable */
@@ -813,6 +822,8 @@ body {
 .mx-ph-title { margin: 0; font-family: var(--f-display); font-size: var(--t-2xl); font-weight: 600; line-height: 1.25; text-wrap: balance; }
 .mx-ph-desc { margin: 0; color: var(--muted); font-size: var(--t-sm); max-width: 80ch; }
 .mx-ph-end { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }
+/* #1034: a tab locked after its module drew the header: only the title and the description stay (shell.js syncHead) */
+.mx-page.is-locked .mx-ph-end, .mx-page.is-locked .mx-acct { display: none !important; }
 .mx-time { font-size: var(--t-sm); color: var(--muted); }
 /* each piece stays whole; a narrow header breaks only between the range and the time (Art 2026-10-07) */
 .mx-time-range, .mx-time-at, .mx-time-note { white-space: nowrap; }
@@ -878,7 +889,7 @@ body {
 <nav class="mx-tabs" role="tablist" aria-label="เครื่องมือ"><button class="mx-tab" type="button" role="tab" id="tab-launch" data-mod="launch" aria-controls="panel-launch" aria-selected="false" tabindex="-1"><svg class="mx-tab-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l14-7L5 5l2 7-2 7z"/><path d="M7 12h6"/></svg><span class="mx-tab-label">Ad Launcher</span></button><button class="mx-tab" type="button" role="tab" id="tab-interest" data-mod="interest" aria-controls="panel-interest" aria-selected="false" tabindex="-1"><svg class="mx-tab-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span class="mx-tab-label">Interest Finder</span></button><button class="mx-tab" type="button" role="tab" id="tab-content-angle-ideas" data-mod="content-angle-ideas" aria-controls="panel-content-angle-ideas" aria-selected="false" tabindex="-1"><svg class="mx-tab-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.9 5.6L18.5 10.5l-5.6 1.9L11 18l-1.9-5.6L3.5 10.5l5.6-1.9z"/><path d="M19 15v5M16.5 17.5h5"/></svg><span class="mx-tab-label">Content Angle Ideas</span></button><button class="mx-tab" type="button" role="tab" id="tab-heatmap" data-mod="heatmap" aria-controls="panel-heatmap" aria-selected="false" tabindex="-1"><svg class="mx-tab-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="mx-tab-label">Audience Heatmap</span></button><button class="mx-tab" type="button" role="tab" id="tab-fatigue" data-mod="fatigue" aria-controls="panel-fatigue" aria-selected="false" tabindex="-1"><svg class="mx-tab-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4l3 9 4-12 3 8h4"/></svg><span class="mx-tab-label">Creative Fatigue</span></button><button class="mx-tab" type="button" role="tab" id="tab-budget-scaling" data-mod="budget-scaling" aria-controls="panel-budget-scaling" aria-selected="false" tabindex="-1"><svg class="mx-tab-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg><span class="mx-tab-label">Budget Scaling</span></button><button class="mx-tab" type="button" role="tab" id="tab-kill-switch" data-mod="kill-switch" aria-controls="panel-kill-switch" aria-selected="false" tabindex="-1"><svg class="mx-tab-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8"/><path d="M6.3 7.5a8 8 0 1 0 11.4 0"/></svg><span class="mx-tab-label">Kill Switch</span></button></nav>
 </header>
 <main class="mx-main" id="mx-main"><section class="mx-panel" id="panel-launch" role="tabpanel" aria-labelledby="tab-launch" hidden><div class="mx-page" data-mod="launch"><div class="mx-ph"><div class="mx-ph-text"><h1 class="mx-ph-title">Ad Launcher</h1><p class="mx-ph-desc">เลือกบัญชี เพจ ไฟล์ใน Drive และ interest แล้วสร้างแคมเปญจริงจากหน้านี้</p></div><div class="mx-ph-end" hidden></div></div><div class="mx-acct" hidden></div></div><div class="mx-host" data-mod="launch"></div></section><section class="mx-panel" id="panel-interest" role="tabpanel" aria-labelledby="tab-interest" hidden><div class="mx-page" data-mod="interest"><div class="mx-ph"><div class="mx-ph-text"><h1 class="mx-ph-title">Interest Finder</h1><p class="mx-ph-desc">ค้นความสนใจของ Meta ให้ Claude หา interest ที่เกี่ยวข้อง แล้วเก็บเป็นชุดไว้ใช้ต่อ</p></div><div class="mx-ph-end" hidden></div></div><div class="mx-acct" hidden></div></div><div class="mx-host" data-mod="interest"></div></section><section class="mx-panel" id="panel-content-angle-ideas" role="tabpanel" aria-labelledby="tab-content-angle-ideas" hidden><div class="mx-page" data-mod="content-angle-ideas"><div class="mx-ph"><div class="mx-ph-text"><h1 class="mx-ph-title">Content Angle Ideas</h1><p class="mx-ph-desc">บรีฟสินค้า หากลุ่มเป้าหมาย คิดไอเดีย แล้วเปลี่ยนไอเดียที่ชอบเป็นคอนเทนต์: ข้อความขาย บรีฟรูปภาพ และสคริปต์วิดีโอ ตรวจและยืนยันทีละส่วนก่อนไปต่อ</p></div><div class="mx-ph-end" hidden></div></div><div class="mx-acct" hidden></div></div><div class="mx-host" data-mod="content-angle-ideas"></div></section><section class="mx-panel" id="panel-heatmap" role="tabpanel" aria-labelledby="tab-heatmap" hidden><div class="mx-page" data-mod="heatmap"><div class="mx-ph"><div class="mx-ph-text"><h1 class="mx-ph-title">Audience Heatmap</h1><p class="mx-ph-desc">ดูว่ากลุ่มอายุและเพศไหนได้ผลคุ้มที่สุด เพื่อใช้ตั้งกลุ่มเป้าหมายของ ad set</p></div><div class="mx-ph-end" hidden></div></div><div class="mx-acct" hidden></div></div><div class="mx-host" data-mod="heatmap"></div></section><section class="mx-panel" id="panel-fatigue" role="tabpanel" aria-labelledby="tab-fatigue" hidden><div class="mx-page" data-mod="fatigue"><div class="mx-ph"><div class="mx-ph-text"><h1 class="mx-ph-title">Creative Fatigue</h1><p class="mx-ph-desc">ดูว่าโฆษณาไหนเริ่มล้า และควรเตรียมครีเอทีฟใหม่เมื่อไร จากผลรายวัน 30 วันล่าสุด</p></div><div class="mx-ph-end" hidden></div></div><div class="mx-acct" hidden></div></div><div class="mx-host" data-mod="fatigue"></div></section><section class="mx-panel" id="panel-budget-scaling" role="tabpanel" aria-labelledby="tab-budget-scaling" hidden><div class="mx-page" data-mod="budget-scaling"><div class="mx-ph"><div class="mx-ph-text"><h1 class="mx-ph-title">Budget Scaling</h1><p class="mx-ph-desc">ตรวจแคมเปญ CBO และ ad set ABO ที่กำลังวิ่งกับเกณฑ์ที่ตั้ง แล้วเพิ่มงบรายวันให้ตัวที่ผ่าน</p></div><div class="mx-ph-end" hidden></div></div><div class="mx-acct" hidden></div></div><div class="mx-host" data-mod="budget-scaling"></div></section><section class="mx-panel" id="panel-kill-switch" role="tabpanel" aria-labelledby="tab-kill-switch" hidden><div class="mx-page" data-mod="kill-switch"><div class="mx-ph"><div class="mx-ph-text"><h1 class="mx-ph-title">Kill Switch</h1><p class="mx-ph-desc">หาแคมเปญและ ad set ที่ไม่ผ่านเกณฑ์ แล้วปิดตัวที่คุณเลือก</p></div><div class="mx-ph-end" hidden></div></div><div class="mx-acct" hidden></div></div><div class="mx-host" data-mod="kill-switch"></div></section></main>
-<footer class="mx-foot"><span>MaxxGPT Workspace 0.12.2</span><span>ข้อมูลของคุณไปได้แค่ MaxxGPT และ Meta เท่านั้น</span></footer>
+<footer class="mx-foot"><span>MaxxGPT Workspace 0.14.2</span><span>ข้อมูลของคุณไปได้แค่ MaxxGPT และ Meta เท่านั้น</span></footer>
 </div>
 <div id="mx-layer"></div>
 <script>window.__MX_COMPONENTS_CSS__ = "/* Shared components. Loaded once in the page and adopted into every module's\n   Shadow DOM, so class names here mean the same thing everywhere.\n   Colors come only from tokens.css. */\n:host {\n  display: block;\n  color: var(--ink);\n  font-family: var(--f-body);\n  font-size: var(--t-md);\n  line-height: 1.6;\n}\n*, *::before, *::after { box-sizing: border-box; }\n[hidden] { display: none !important; }\n\nh1, h2, h3, h4 {\n  font-family: var(--f-display);\n  font-weight: 600;\n  line-height: 1.3;\n  margin: 0;\n  text-wrap: balance;\n  color: var(--ink);\n}\nh1 { font-size: var(--t-2xl); }\nh2 { font-size: var(--t-xl); }\nh3 { font-size: var(--t-lg); }\nh4 { font-size: var(--t-md); }\np { margin: 0; }\n\n.muted { color: var(--muted); }\n.small { font-size: var(--t-sm); }\n.mono, code, kbd { font-family: var(--f-mono); font-size: 0.92em; }\n.num { font-variant-numeric: tabular-nums; }\n.eyebrow {\n  font-family: var(--f-display);\n  font-size: var(--t-xs);\n  font-weight: 500;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n  color: var(--muted);\n}\n\n/* Text from outside (competitor ads, AI answers, db data) is shown as plain\n   text with its own line breaks, the way Meta shows ad copy. */\n.mx-pre { white-space: pre-wrap; overflow-wrap: anywhere; }\n.mx-clamp {\n  display: -webkit-box;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: var(--mx-lines, 3);\n  overflow: hidden;\n}\n.mx-more {\n  appearance: none;\n  border: 0;\n  background: none;\n  padding: 0;\n  margin-top: var(--s-1);\n  font: inherit;\n  font-size: var(--t-sm);\n  font-weight: 500;\n  color: var(--accent);\n  cursor: pointer;\n}\n.mx-more:hover { color: var(--accent-ink); text-decoration: underline; }\n\n/* Answers from Claude rendered by ctx.render.markdown (a safe subset, no HTML). */\n.mx-md { line-height: 1.65; overflow-wrap: anywhere; }\n.mx-md > * + * { margin-top: var(--s-2); }\n.mx-md p, .mx-md ul, .mx-md ol { margin-bottom: 0; }\n.mx-md p { margin-top: 0; }\n.mx-md .mx-md-h { font-family: var(--f-display); font-weight: 600; line-height: 1.3; margin: var(--s-4) 0 0; }\n.mx-md .mx-md-h:first-child { margin-top: 0; }\n.mx-md h3.mx-md-h { font-size: var(--t-lg); }\n.mx-md h4.mx-md-h { font-size: var(--t-md); }\n.mx-md h5.mx-md-h, .mx-md h6.mx-md-h { font-size: var(--t-md); color: var(--ink-2); }\n.mx-md ul, .mx-md ol { padding-left: 1.4em; }\n.mx-md li + li { margin-top: 3px; }\n.mx-md li > ul, .mx-md li > ol { margin-top: 3px; }\n.mx-md strong { font-weight: 600; }\n.mx-md code { font-family: var(--f-mono); font-size: .92em; background: var(--surface-2); padding: 1px 5px; border-radius: var(--r-sm); }\n.mx-md hr { border: 0; border-top: 1px solid var(--line); margin: var(--s-3) 0; }\n.mx-md-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); }\n\n/* Buttons */\n.btn {\n  appearance: none;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: var(--s-2);\n  min-height: 36px;\n  padding: 0 var(--s-4);\n  border: 1px solid var(--line-strong);\n  border-radius: var(--r-sm);\n  background: var(--surface);\n  color: var(--ink);\n  font-family: var(--f-body);\n  font-size: var(--t-sm);\n  font-weight: 600;\n  line-height: 1;\n  cursor: pointer;\n  transition: background-color 0.15s, border-color 0.15s, color 0.15s;\n}\n.btn:hover { background: var(--surface-3); }\n.btn:focus-visible { outline: none; box-shadow: var(--focus); }\n.btn[aria-busy=\"true\"] { opacity: 0.55; cursor: not-allowed; }\n.btn-primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }\n.btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }\n/* white text on the light theme's red; the dark theme's red is light, so its text is dark (reskin step 5) */\n.btn-danger { background: var(--crit); border-color: var(--crit); color: var(--crit-ink); }\n.btn-danger:hover { filter: brightness(0.92); background: var(--crit); }\n/* a button that asks Claude to work; icon optional */\n.btn-ai { background: var(--ai); border-color: var(--ai); color: var(--ai-ink); }\n.btn-ai:hover { background: var(--ai-hover); border-color: var(--ai-hover); }\n.btn-quiet { background: transparent; border-color: transparent; color: var(--ink-2); }\n.btn-quiet:hover { background: var(--surface-3); }\n.btn-sm { min-height: 30px; padding: 0 var(--s-3); font-size: var(--t-xs); }\n/* A button that cannot be pressed is grey whatever its kind, so it never looks\n   like a live red or gold button (owner, 2026-09-28). Placed after the kinds. */\n.btn:disabled, .btn:disabled:hover, .btn[aria-disabled=\"true\"] {\n  background: var(--surface-3);\n  border-color: var(--line);\n  color: var(--faint);\n  filter: none;\n  opacity: 1;\n  cursor: not-allowed;\n}\n.btn[aria-disabled=\"true\"] { pointer-events: none; }\n\n/* Segmented control: one track, the chosen option raised on it (no gold, no underline). */\n.mx-seg { display: inline-flex; gap: 2px; padding: 3px; background: var(--seg-track); border: 1px solid var(--line); border-radius: var(--r); }\n.mx-seg > button {\n  appearance: none;\n  border: 0;\n  background: transparent;\n  color: var(--muted);\n  font: inherit;\n  font-size: var(--t-sm);\n  padding: 6px 13px;\n  border-radius: var(--r-sm);\n  cursor: pointer;\n}\n.mx-seg > button:hover { color: var(--ink); }\n.mx-seg > button:focus-visible { outline: none; box-shadow: var(--focus); }\n.mx-seg > button[aria-pressed=\"true\"], .mx-seg > button[aria-selected=\"true\"] {\n  background: var(--seg-on);\n  color: var(--ink);\n  font-weight: 500;\n  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14), 0 0 0 1px var(--seg-on-line);\n}\n\n/* Notice: a thin coloured edge on a quiet box, never a coloured block (reskin 2026-09-28).\n   Plain for information; -warn (orange) or -crit (red) only where the reader should stop. */\n.mx-notice { display: flex; gap: 10px; align-items: flex-start; padding: 10px 14px; border: 1px solid var(--line); border-left: 3px solid var(--faint);\n  border-radius: var(--r-sm); background: var(--surface-2); color: var(--ink-2); font-size: var(--t-sm); }\n.mx-notice > svg { width: 16px; height: 16px; flex: none; margin-top: 2px; color: var(--muted); }\n.mx-notice-warn { border-left-color: var(--warn); }\n.mx-notice-warn > svg { color: var(--warn); }\n.mx-notice-crit { border-left-color: var(--crit); }\n.mx-notice-crit > svg { color: var(--crit); }\n\n/* Form fields */\n.field { display: grid; gap: var(--s-1); }\n.field > label, .label {\n  font-size: var(--t-sm);\n  font-weight: 500;\n  color: var(--ink-2);\n}\n.input, .select, .textarea {\n  width: 100%;\n  min-height: 38px;\n  padding: var(--s-2) var(--s-3);\n  border: 1px solid var(--line-strong);\n  border-radius: var(--r-sm);\n  background: var(--surface);\n  color: var(--ink);\n  font: inherit;\n  font-size: var(--t-md);\n}\n.textarea { min-height: 96px; resize: vertical; }\n.input:focus, .select:focus, .textarea:focus {\n  outline: none;\n  border-color: var(--accent);\n  box-shadow: var(--focus);\n}\n.hint { font-size: var(--t-xs); color: var(--muted); }\n\n/* Panels: one level of separation for a module's main blocks. */\n.panel {\n  background: var(--surface);\n  border: 1px solid var(--line);\n  border-radius: var(--r);\n  padding: var(--s-4);\n}\n.panel-head {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: var(--s-2) var(--s-4);\n  margin-bottom: var(--s-3);\n}\n.stack { display: grid; gap: var(--s-4); }\n.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }\n\n/* Tables: wide ones scroll inside their own box, never the page. */\n.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); }\n.tbl { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }\n.tbl th {\n  position: sticky;\n  top: 0;\n  background: var(--surface-2);\n  color: var(--muted);\n  font-weight: 500;\n  text-align: left;\n  white-space: nowrap;\n}\n.tbl th, .tbl td { padding: var(--s-2) var(--s-3); border-bottom: 1px solid var(--line); }\n.tbl tr:last-child td { border-bottom: 0; }\n.tbl td.num, .tbl th.num { text-align: right; font-variant-numeric: tabular-nums; }\n\n/* Chips carry state, so each tone is a meaning, not a decoration. */\n.chip {\n  display: inline-flex;\n  align-items: center;\n  gap: var(--s-1);\n  padding: 2px 10px;\n  border-radius: 999px;\n  background: var(--surface-3);\n  color: var(--ink-2);\n  font-size: var(--t-xs);\n  font-weight: 500;\n  white-space: nowrap;\n}\n.chip-ok { background: var(--ok-soft); color: var(--ok); }\n.chip-warn { background: var(--warn-soft); color: var(--warn); }\n.chip-crit { background: var(--crit-soft); color: var(--crit); }\n.chip-info { background: var(--info-soft); color: var(--info); }\n.chip-accent { background: var(--accent-soft); color: var(--accent-ink); }\n\n/* Banners: section-level status with the action that fixes it. */\n.banner {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: flex-start;\n  gap: var(--s-2) var(--s-3);\n  padding: var(--s-3) var(--s-4);\n  border: 1px solid var(--line);\n  border-left-width: 4px;\n  border-radius: var(--r-sm);\n  background: var(--surface-2);\n  font-size: var(--t-sm);\n}\n.banner-ok { border-left-color: var(--ok); background: var(--ok-soft); }\n.banner-warn { border-left-color: var(--warn); background: var(--warn-soft); }\n.banner-crit { border-left-color: var(--crit); background: var(--crit-soft); }\n.banner-info { border-left-color: var(--info); background: var(--info-soft); }\n.banner b { font-weight: 600; }\n\n/* Empty, loading, and error states */\n.empty {\n  display: grid;\n  justify-items: center;\n  gap: var(--s-2);\n  padding: var(--s-6) var(--s-4);\n  text-align: center;\n  color: var(--muted);\n}\n.spinner {\n  width: 18px;\n  height: 18px;\n  border: 2px solid var(--line-strong);\n  border-top-color: var(--accent);\n  border-radius: 50%;\n  animation: mx-spin 0.8s linear infinite;\n}\n@keyframes mx-spin { to { transform: rotate(360deg); } }\n.skeleton {\n  border-radius: var(--r-sm);\n  background: linear-gradient(90deg, var(--surface-3), var(--surface-2), var(--surface-3));\n  background-size: 200% 100%;\n  animation: mx-shimmer 1.4s ease-in-out infinite;\n}\n@keyframes mx-shimmer { to { background-position: -200% 0; } }\n\n@media (prefers-reduced-motion: reduce) {\n  .spinner, .skeleton { animation: none; }\n  .btn { transition: none; }\n}\n";</script>
@@ -2366,6 +2377,7 @@ body {
     try { var v = Number(window.localStorage.getItem(key())); return isFinite(v) && v > 0 ? v : 0; } catch (e) { return 0; }
   }
   function remember() { try { window.localStorage.setItem(key(), String(Date.now())); } catch (e) { /* no grace then */ } }
+  function forget() { try { window.localStorage.removeItem(key()); } catch (e) { /* nothing to forget */ } }
 
   function set(next) {
     state = next;
@@ -2416,7 +2428,7 @@ body {
      this the page said MaxxGPT could not be reached. */
   function noAccount(b) { return !!b && b.code === "NO_AD_ACCOUNT"; }
   /* MaxxGPT QA #322 (2026-10-27): TRIAL_NOT_STARTED = signed up but has not linked an ad account in the MaxxGPT
-     web app yet, so the 7-day free trial has not started. Not an expired package and not a reason to contact
+     web app yet, so the plan's trial days have not started. Not an expired package and not a reason to contact
      the team: the lock shows MaxxGPT's own message (Thai) and a link to the web app. */
   function trialNotStarted(b) { return !!b && b.code === "TRIAL_NOT_STARTED"; }
   // a link from MaxxGPT is shown only when it is https
@@ -2425,8 +2437,8 @@ body {
     return { status: "locked", reason: "trial", message: typeof b.message === "string" ? b.message : "", url: webLink(b.url) };
   }
   /* MaxxGPT QA #935 (2026-12-05): the customer's plan may not use MaxxGPT from AI apps. Since 2026-11-30
-     (MCP_FREE_ENABLE false) that is FREE TRIAL: every tool answers 403 with the plan and, since MCP 1.46.2,
-     no code — {"status":403,"success":false,"plan":{"code":"FREE","name":"FREE TRIAL"},"message":"…",
+     (MCP_FREE_ENABLE false) that is the trial plan (code FREE): every tool answers 403 with the plan and, since MCP 1.46.2,
+     no code — {"status":403,"success":false,"plan":{"code":"FREE","name":"<plans.name>"},"message":"…",
      "message_en":"…","url":"https://…"}. Not an expired package and not a reason to contact the team: the lock
      shows MaxxGPT's message (Thai) and a link to the web app, like TRIAL_NOT_STARTED. Read from "a plan and no
      code", not from "FREE", so another plan cut off the same way shows MaxxGPT's words with no page change.
@@ -2440,6 +2452,77 @@ body {
     return { status: "locked", reason: "plan", because: code, planName: name,
       message: typeof b.message === "string" ? b.message : "", url: webLink(b.url) };
   }
+  /* MaxxGPT #990 G4 (MCP 1.49.0, 2026-12-14): get_account_info says which parts of Workspace the customer's plan
+     may use. Fields are added only; a page from before this release ignores them and an answer without them
+     (an older MaxxGPT) keeps every tab open, as before.
+       "workspace": false             the plan may not use Workspace: the whole page locks with the box of the
+                                      QA #935 plan lock, MaxxGPT's words and a link to the web app. No 24-hour
+                                      grace and the last pass is forgotten, so an outage later does not open it.
+       "workspace_tabs": { id: false } the plan may not use the feature behind that tab from AI apps: that tab
+                                      locks with the same box (shell.js), the other tabs work.
+       "menu_messages": { url, workspace: { title, text, button }, workspace_tabs: { id: { feature, title, button } } }
+     The words come from MaxxGPT (no plan name written here); the box falls back to our own Thai words. */
+  function isObj(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
+  function text(v, max) { return typeof v === "string" ? v.trim().slice(0, max || 200) : ""; }
+  function menuMsgs(b) { return b && isObj(b.menu_messages) ? b.menu_messages : {}; }
+  function planNameOf(b) { return b && isObj(b.plan) && typeof b.plan.name === "string" ? b.plan.name.trim().slice(0, 60) : ""; }
+  function workspaceOff(b) { return !!b && b.workspace === false; }
+  function workspaceLock(b) {
+    var m = menuMsgs(b), w = isObj(m.workspace) ? m.workspace : {};
+    return { status: "locked", reason: "workspace", planName: planNameOf(b),
+      title: text(w.title), message: text(w.text, 400), button: text(w.button, 40), url: webLink(m.url) };
+  }
+  /* MaxxGPT #1019 (2026-12-17): a tab that is off says why, by the same menu on the MaxxGPT web app.
+       "menu_messages": { workspace_tabs: { id: { kind: "sales", feature, title, text, button, url } } }
+                                      the web menu is locked too (or there is none): contact the sales team at url (LINE)
+                                      instead of a link to the web app. kind "web" or none (an older MaxxGPT) = the box
+                                      of 0.13.0 with the web app link (menu_messages.url).
+       "workspace_tabs_hidden": [id]  the web menu is hidden: the tab leaves the tab bar (shell.js); workspace_tabs[id]
+                                      is still false, so 0.13.0 locks it instead.
+     The list of hidden tabs is remembered (like the last pass), so the tab bar opens without them before MaxxGPT answers.
+     The artifact is the customer's own copy (the setup skill publishes one per Claude account), so one list per site
+     is one list per account. */
+  function hiddenOf(b) {
+    if (!b || !Array.isArray(b.workspace_tabs_hidden)) return [];
+    return b.workspace_tabs_hidden.filter(function (id, i, all) {
+      return typeof id === "string" && /^[a-z0-9-]{1,40}$/.test(id) && all.indexOf(id) === i;
+    });
+  }
+  // { moduleId: { kind, feature, title, text, button, url } } for each tab MaxxGPT says is off and not hidden, or null
+  function lockedTabs(b) {
+    if (!b || !isObj(b.workspace_tabs)) return null;
+    var m = menuMsgs(b), words = isObj(m.workspace_tabs) ? m.workspace_tabs : {}, out = {}, any = false, hidden = hiddenOf(b);
+    Object.keys(b.workspace_tabs).forEach(function (id) {
+      if (b.workspace_tabs[id] !== false || hidden.indexOf(id) > -1) return;
+      var x = isObj(words[id]) ? words[id] : {};
+      var sales = x.kind === "sales";
+      out[id] = { kind: sales ? "sales" : "web", feature: text(x.feature, 60), title: text(x.title), text: sales ? text(x.text, 200) : "",
+        button: text(x.button, 40), url: sales ? webLink(x.url) : webLink(m.url), planName: planNameOf(b) };
+      any = true;
+    });
+    return any ? out : null;
+  }
+  function hiddenKey() { return "mx." + I.site().id + ".gate.hiddenTabs"; }
+  function rememberedHidden() {
+    try {
+      var v = JSON.parse(window.localStorage.getItem(hiddenKey()) || "[]");
+      return hiddenOf({ workspace_tabs_hidden: v });
+    } catch (e) { return []; }
+  }
+  function rememberHidden(list) {
+    try {
+      if (list.length) window.localStorage.setItem(hiddenKey(), JSON.stringify(list));
+      else window.localStorage.removeItem(hiddenKey());
+    } catch (e) { /* the tab shows until MaxxGPT answers then */ }
+  }
+  // the gate is open with MaxxGPT's answer: its list of hidden tabs (none when it sends no list); apply() remembers it for next time
+  function openWith(b, extra) {
+    var hidden = hiddenOf(b);
+    var st = { status: "open", tabs: lockedTabs(b), hidden: hidden };
+    Object.keys(extra).forEach(function (k) { st[k] = extra[k]; });
+    return st;
+  }
+
   /* What MaxxGPT says about this site's releases, when it says anything (owner decision
      2026-09-27; field names proposed by us, to agree with the MaxxGPT team):
        "console_latest": { "workspace": "1.0.3" }   newest release: offer the update
@@ -2480,59 +2563,146 @@ body {
     } else set({ status: "locked", reason: "unavailable", error: e });
   }
 
-  /* opts.fresh (MaxxGPT QA #935, 2026-12-05): the viewer pressed "ตรวจอีกครั้ง" on a lock, so ask MaxxGPT again
-     past the runtime's cache (refresh, as the Audience Heatmap refresh does): a customer who just renewed or
-     upgraded must not get the cached lock back for up to a minute. Opening the page keeps the 60-second cache. */
+  /* What one answer of get_account_info means: { st, store } — the state to show and what to remember ("ok" = the last
+     pass, "forget" = drop it) — or { unverified } when MaxxGPT did not say yes or no. Nothing is set or stored here, so a
+     background check (MaxxGPT #1034) can throw an answer away. */
+  function fromAnswer(res) {
+    var p = res && res.payload;
+    var b = bodyOf(res);
+    var no = denial(b);
+    if (trialNotStarted(b)) return { st: trialLock(b) };
+    if (planBlocked(b)) return { st: planLock(b) };
+    if (no) return { st: { status: "locked", reason: "inactive", because: no } };
+    if (workspaceOff(b)) return { st: workspaceLock(b), store: "forget" };
+    if (noAccount(b)) return { st: openWith(b, { latest: null, noAccount: true }), store: "ok" };
+    if (p && typeof p === "object" && (p.success === false || Number(p.status) >= 400)) {
+      return { unverified: { code: "upstream_error", message: "get_account_info: " + JSON.stringify(p).slice(0, 200) } };
+    }
+    var rel = release(p);
+    var mine = String(I.site().version || "");
+    if (rel.min && VERSION.test(mine) && cmp(mine, rel.min) < 0) return { st: { status: "locked", reason: "outdated", need: rel.min } };
+    /* upToDate: MaxxGPT named a release and this page is it or newer (the update dialog says so, Art 2026-10-15) */
+    var known = !!rel.latest && VERSION.test(mine);
+    return { st: openWith(p, { latest: known && cmp(rel.latest, mine) > 0 ? rel.latest : null, upToDate: known && cmp(rel.latest, mine) <= 0 }), store: "ok" };
+  }
+  function fromError(e) {
+    var code = (e && e.code) || "upstream_error";
+    var b = code === "tool_error" ? bodyOf(e) : null;
+    var no = denial(b);
+    if (b && trialNotStarted(b)) return { st: trialLock(b) };
+    if (b && planBlocked(b)) return { st: planLock(b) };
+    if (no) return { st: { status: "locked", reason: "inactive", because: no, error: e } };
+    // #990: 428 NO_AD_ACCOUNT carries the Workspace fields too (the plan is known before an ad account is linked)
+    if (b && workspaceOff(b)) return { st: workspaceLock(b), store: "forget" };
+    if (b && noAccount(b)) return { st: openWith(b, { latest: null, noAccount: true }), store: "ok" };
+    // any other tool failure is MaxxGPT failing, not the customer's package
+    if (TRANSIENT.indexOf(code) > -1 || code === "tool_error") return { unverified: e };
+    return { connect: e };
+  }
+
+  /* MaxxGPT #1034: two states are the same when everything the page shows from them is the same (the error object, the
+     grace deadline and the "checking" flag aside), whatever order MaxxGPT sent the fields in */
+  function canon(v) {
+    if (Array.isArray(v)) return "[" + v.map(canon).join(",") + "]";
+    if (v && typeof v === "object") return "{" + Object.keys(v).sort().map(function (k) { return JSON.stringify(k) + ":" + canon(v[k]); }).join(",") + "}";
+    return JSON.stringify(v === undefined ? null : v);
+  }
+  function shown(st) {
+    var out = {};
+    Object.keys(st || {}).forEach(function (k) { if (k !== "error" && k !== "until" && k !== "checking") out[k] = st[k]; });
+    return canon(out);
+  }
+
+  /* opts.fresh (MaxxGPT QA #935, 2026-12-05): the viewer pressed "ตรวจอีกครั้ง", so ask MaxxGPT again past the runtime's
+     cache (refresh, as the Audience Heatmap refresh does): a customer who just renewed or upgraded must not get the
+     cached lock back for up to a minute.
+     opts.follow (MaxxGPT #1034, 2026-12-18): opening the page still reads through the 60-second cache, so the tabs show at
+     once, but claude.ai's cache gave back an answer from before the team changed the menu for minutes. Once that answer
+     is in, MaxxGPT is asked once more past the cache in the background (quiet) — also when the first answer locks, so a
+     customer who just upgraded opens by themself. Not when the first call never reached MaxxGPT (connector or consent).
+     A quiet check never shows "checking", sets the state only when the answer changes what the page shows, and a quiet
+     check that fails keeps what is shown (log only: no grace, no lock from the background).
+     Every check takes a number: an answer to an older check never replaces a newer one (ตรวจอีกครั้ง pressed while the
+     background check is out). */
+  var seq = 0;
+  var runningFresh = false;
+  var freshQueued = false;
+  var quietRun = null;
   function check(opts) {
-    if (running) return running;
-    var fresh = !!(opts && opts.fresh);
+    opts = opts || {};
+    var fresh = !!opts.fresh;
+    if (opts.quiet) return quiet();
+    if (running) {
+      // ตรวจอีกครั้ง while the page's own cached check is out: that one finishes, then MaxxGPT is asked past the cache
+      // (in place of the background check, which would ask the same)
+      if (!fresh || runningFresh) return running;
+      freshQueued = true;
+      return running.then(function () { freshQueued = false; return check(opts); });
+    }
+    var mine = ++seq;
+    runningFresh = fresh;
     set({ status: "pending" });
+    var reached = false;
     running = I.connectors.consent()
       .then(function () {
-        if (state.status === "pending") set({ status: "pending", checking: true });
+        if (mine === seq && state.status === "pending") set({ status: "pending", checking: true });
         return I.connectors.call("maxxgpt", "get_account_info", {}, { cache: fresh ? { staleTime: 60000, refresh: true } : { staleTime: 60000 } });
       })
-      .then(function (res) {
-        var p = res && res.payload;
-        var b = bodyOf(res);
-        var no = denial(b);
-        if (trialNotStarted(b)) set(trialLock(b));
-        else if (planBlocked(b)) set(planLock(b));
-        else if (no) set({ status: "locked", reason: "inactive", because: no });
-        else if (noAccount(b)) { remember(); set({ status: "open", latest: null, noAccount: true }); }
-        else if (p && typeof p === "object" && (p.success === false || Number(p.status) >= 400)) {
-          unverified({ code: "upstream_error", message: "get_account_info: " + JSON.stringify(p).slice(0, 200) });
-        } else {
-          var rel = release(p);
-          var mine = String(I.site().version || "");
-          if (rel.min && VERSION.test(mine) && cmp(mine, rel.min) < 0) {
-            set({ status: "locked", reason: "outdated", need: rel.min });
-          } else {
-            remember();
-            /* upToDate: MaxxGPT named a release and this page is it or newer (the update dialog says so, Art 2026-10-15) */
-            var known = !!rel.latest && VERSION.test(mine);
-            set({ status: "open", latest: known && cmp(rel.latest, mine) > 0 ? rel.latest : null, upToDate: known && cmp(rel.latest, mine) <= 0 });
-          }
-        }
-      }, function (e) {
-        var code = (e && e.code) || "upstream_error";
-        var no = code === "tool_error" ? denial(bodyOf(e)) : "";
-        if (code === "tool_error" && trialNotStarted(bodyOf(e))) set(trialLock(bodyOf(e)));
-        else if (code === "tool_error" && planBlocked(bodyOf(e))) set(planLock(bodyOf(e)));
-        else if (no) set({ status: "locked", reason: "inactive", because: no, error: e });
-        else if (code === "tool_error" && noAccount(bodyOf(e))) { remember(); set({ status: "open", latest: null, noAccount: true }); }
-        // any other tool failure is MaxxGPT failing, not the customer's package
-        else if (TRANSIENT.indexOf(code) > -1 || code === "tool_error") unverified(e);
-        else set({ status: "locked", reason: "connect", error: e });
+      .then(function (res) { return fromAnswer(res); }, function (e) { return fromError(e); })
+      .then(function (o) {
+        reached = !o.connect;
+        if (mine !== seq) { I.log("info", "gate: an older answer was ignored"); return; }
+        if (o.unverified) unverified(o.unverified);
+        else if (o.connect) set({ status: "locked", reason: "connect", error: o.connect });
+        else apply(o);
       })
-      .then(function () { running = null; });
+      .then(function () {
+        running = null;
+        runningFresh = false;
+        if (opts.follow && !fresh && reached && mine === seq && !freshQueued) quiet();
+      });
     return running;
+  }
+  function apply(o) {
+    if (o.store === "ok") remember();
+    else if (o.store === "forget") forget();
+    if (o.st.status === "open") rememberHidden(o.st.hidden || []);
+    set(o.st);
+  }
+  function quiet() {
+    if (running || quietRun) return running || quietRun;
+    var mine = ++seq;
+    quietRun = I.connectors.consent()
+      .then(function () { return I.connectors.call("maxxgpt", "get_account_info", {}, { cache: { staleTime: 60000, refresh: true } }); })
+      .then(function (res) { return fromAnswer(res); }, function (e) { return fromError(e); })
+      .then(function (o) {
+        if (mine !== seq) { I.log("info", "gate: background check: a newer check answered first, ignored"); return; }
+        if (o.unverified || o.connect) {
+          var e = o.unverified || o.connect;
+          I.log("warn", "gate: background check failed, keeping " + state.status + " (" + ((e && e.code) || "error") + ")");
+          return;
+        }
+        if (shown(o.st) === shown(state)) {
+          if (o.store === "ok") remember();
+          else if (o.store === "forget") forget();
+          I.log("info", "gate: background check: no change");
+          return;
+        }
+        I.log("info", "gate: background check changed the answer");
+        apply(o);
+      })
+      .then(function () { quietRun = null; }, function (e) { quietRun = null; I.log("error", "gate: background check: " + e); });
+    return quietRun;
   }
 
   I.gate = {
     check: check,
     state: function () { return state; },
     isOpen: function () { return state.status === "open" || state.status === "grace"; },
+    // #990: the lock of one tab while the gate is open (MaxxGPT said the plan may not use its feature), or null
+    tabLock: function (id) { return state.status === "open" && state.tabs && state.tabs[id] ? state.tabs[id] : null; },
+    // #1019: the tabs to take out of the tab bar — MaxxGPT's last answer while open, otherwise the list remembered from it
+    hiddenTabs: function () { return state.status === "open" && Array.isArray(state.hidden) ? state.hidden.slice() : rememberedHidden(); },
     compare: cmp,
     onChange: function (fn) { listeners.push(fn); return function () { listeners = listeners.filter(function (f) { return f !== fn; }); }; },
     needed: function () {
@@ -2839,13 +3009,18 @@ body {
                             it cannot (nothing is opened then)
      receive(kind, fn)      call once at mount; fn(data, fromModuleId) gets what waited for this module, then
                             each new hand-off, after the tab is on screen
+     onChange(fn)           MaxxGPT #1019: fn() runs when can() may have changed (a tab left or came back to the tab
+                            bar): a button that hands off sets its hidden state again
    A hand-off waits until the receiving module is mounted (its tab may still be behind the entitlement gate). It
-   lives only while the page is open: nothing is stored. */
+   lives only while the page is open: nothing is stored.
+   MaxxGPT #1019 (2026-12-17): a module whose tab is hidden (the plan hides that menu, shell.js) takes nothing: can()
+   is false and send() does nothing, so a button to it is not shown. */
 (function () {
   "use strict";
   var I = window.MaxxConsole._internal;
   var inbox = {};    // module id -> [{kind, data, from}] not yet taken
   var takers = {};   // module id -> {kind: fn}
+  var watchers = [];
 
   function info(id) {
     var site = I.site() || {};
@@ -2854,8 +3029,13 @@ body {
   function allowed(from, to, kind) {
     var a = info(from), b = info(to);
     return !!(a && b && !b.placeholder && a.sends && Array.isArray(a.sends[to]) && a.sends[to].indexOf(kind) > -1 &&
-      Array.isArray(b.receives) && b.receives.indexOf(kind) > -1);
+      Array.isArray(b.receives) && b.receives.indexOf(kind) > -1) &&
+      !(typeof I.tabHidden === "function" && I.tabHidden(to));
   }
+  // shell.js calls this after the tab bar changed
+  I.handoffChanged = function () {
+    watchers.slice().forEach(function (w) { try { w.fn(); } catch (err) { I.log("error", "handoff onChange: " + err, w.id); } });
+  };
   function flush(to) {
     var t = takers[to], q = inbox[to];
     if (!t || !q || !q.length) return;
@@ -2881,6 +3061,12 @@ body {
         if (typeof I.selectTab === "function") I.selectTab(to);
         flush(to);
         return true;
+      },
+      onChange: function (fn) {
+        if (typeof fn !== "function") return function () {};
+        var w = { id: e.id, fn: fn };
+        watchers.push(w);
+        return function () { watchers = watchers.filter(function (x) { return x !== w; }); };
       },
       receive: function (kind, fn) {
         var me = info(e.id);
@@ -2924,8 +3110,8 @@ body {
   // tester 2026-10-06: DD-MM-YYYY HH:mm, the shared format (src/core/fmt.js)
   function fmtTime(ms) { return I.fmt.dateTime(ms); }
 
-  // every "ตรวจอีกครั้ง" on a lock asks MaxxGPT past the runtime's cache (QA #935: renewed / upgraded = opens at once)
-  function recheck() { I.gate.check({ fresh: true }); }
+  // every "ตรวจอีกครั้ง" (on a lock, or in the Help menu: #1034) asks MaxxGPT past the runtime's cache (QA #935: renewed / upgraded = opens at once)
+  function recheck() { return I.gate.check({ fresh: true }); }
 
   function renderGate(panel) {
     var h = I.h;
@@ -2961,6 +3147,15 @@ body {
         h("div", { class: "mx-gate-actions" },
           st.url ? h("a", { class: "btn btn-primary", href: st.url, target: "_blank", rel: "noopener" }, "เปิดเว็บ MaxxGPT") : null,
           h("button", { class: "btn", type: "button", on: { click: recheck } }, "ตรวจอีกครั้ง"))));
+    } else if (st.reason === "workspace") {
+      // MaxxGPT #990 G4: the plan may not use Workspace (its skills and the MaxxGPT web app still work) — the box of the
+      // QA #935 plan lock with MaxxGPT's words; no grace (gate.js)
+      g.appendChild(h("div", { class: "mx-gate-box" },
+        h("h2", null, st.title || (st.planName ? "แพ็กเกจ " + st.planName + " ยังใช้ Workspace ไม่ได้" : "แพ็กเกจนี้ยังใช้ Workspace ไม่ได้")),
+        h("p", null, st.message || "ใช้สกิลของ MaxxGPT ในแชท หรือใช้งานบนเว็บ MaxxGPT ได้ตามปกติ"),
+        h("div", { class: "mx-gate-actions" },
+          st.url ? h("a", { class: "btn btn-primary", href: st.url, target: "_blank", rel: "noopener" }, st.button || "เปิดเว็บ MaxxGPT") : null,
+          h("button", { class: "btn", type: "button", on: { click: recheck } }, "ตรวจอีกครั้ง"))));
     } else if (st.reason === "outdated") {
       g.appendChild(h("div", { class: "mx-gate-box" },
         h("h2", null, "ต้องอัปเดตเว็บก่อนใช้งาน"),
@@ -2982,6 +3177,38 @@ body {
     }
     // a locked tab: a centred card with a lock on top (owner 2026-09-29)
     var box = g.querySelector(".mx-gate-box:not(.mx-gate-wait)");
+    if (box && I.icon) box.insertBefore(I.icon("lock", "mx-gate-icon"), box.firstChild);
+  }
+
+  /* MaxxGPT #1019: the feature's name in the heading never breaks over two lines ("Ad / Launcher"): the words around it
+     wrap, the name stays whole. A heading without the name is shown as it is. Text nodes only, never HTML. */
+  function lockHeading(title, feature) {
+    var h = I.h;
+    var at = feature ? title.indexOf(feature) : -1;
+    if (at < 0) return h("h2", null, title);
+    return h("h2", null, title.slice(0, at), h("span", { class: "mx-nowrap" }, feature), title.slice(at + feature.length));
+  }
+
+  /* MaxxGPT #990 G4: the plan may not use this tab's feature from AI apps — the same box as the page lock, on this tab
+     only (gate.js tabLock). The module does not mount; a mounted one stops and hides.
+     #1019 (mock TASK1019_img3): kind "sales" = the same menu is locked on the MaxxGPT web app too (or there is none): the
+     heading, a line "ติดต่อทีมขายเพื่ออัปเกรดแพ็กเกจ" and a button to the sales team's LINE in a new tab instead of the
+     web app link. No https link = no button, only ตรวจอีกครั้ง. */
+  function renderTabLock(panel, lock) {
+    var h = I.h;
+    var g = gatePanel(panel);
+    g.textContent = "";
+    var plan = lock.planName ? "แพ็กเกจ " + lock.planName : "แพ็กเกจนี้";
+    var feature = lock.feature || "เมนูนี้";
+    var sales = lock.kind === "sales";
+    var title = lock.title || (sales ? plan + " ไม่สามารถใช้งาน " + feature + " ได้" : plan + " ใช้ " + feature + " ผ่านแอป AI ไม่ได้");
+    g.appendChild(h("div", { class: "mx-gate-box mx-gate-tab" + (sales ? " mx-gate-sales" : "") },
+      lockHeading(title, feature),
+      sales ? h("p", null, lock.text || "ติดต่อทีมขายเพื่ออัปเกรดแพ็กเกจ") : null,
+      h("div", { class: "mx-gate-actions" },
+        lock.url ? h("a", { class: "btn btn-primary", href: lock.url, target: "_blank", rel: "noopener" }, lock.button || (sales ? "ติดต่อทีมขาย" : "เปิดเว็บ MaxxGPT")) : null,
+        h("button", { class: "btn", type: "button", on: { click: recheck } }, "ตรวจอีกครั้ง"))));
+    var box = g.querySelector(".mx-gate-box");
     if (box && I.icon) box.insertBefore(I.icon("lock", "mx-gate-icon"), box.firstChild);
   }
 
@@ -3135,25 +3362,116 @@ body {
     });
   }
 
+  /* #1034 (staging 18 ธ.ค.): the right side of the page header and the account bar (src/core/page.js) sit outside
+     .mx-host, so a tab that locked after its module drew them kept the account, the refresh button and the
+     connector status above the lock box. They go with the module: hidden while .mx-host is, back as they were
+     (page.js keeps its state, the module draws nothing again) when the tab opens. The title and the description
+     stay, as on a tab locked from the start. */
+  function syncHead(panel, host) {
+    var page = panel.querySelector(".mx-page");
+    if (page) page.classList.toggle("is-locked", host.style.display === "none");
+  }
+
   function openModule(id, panel) {
     var g = panel.querySelector(".mx-gate");
+    var host = panel.querySelector(".mx-host");
     if (needsGate(id) && !I.gate.isOpen()) {
+      // #990 G4: the Workspace lock (the plan may not use Workspace) also covers a tab that mounted before it
+      if (I.gate.state().reason === "workspace") {
+        if (I.entry(id).mounted) I.deactivate(id);
+        host.style.display = "none";
+      }
+      syncHead(panel, host);
       renderGate(panel);
       return;
     }
+    var lock = needsGate(id) && I.gate.tabLock ? I.gate.tabLock(id) : null;
+    if (lock) {
+      if (I.entry(id).mounted) I.deactivate(id);
+      host.style.display = "none";
+      syncHead(panel, host);
+      renderTabLock(panel, lock);
+      return;
+    }
+    host.style.display = "";
+    syncHead(panel, host);
     if (g) g.remove();
-    I.mount(id, panel.querySelector(".mx-host"));
+    I.mount(id, host);
     I.activate(id);
   }
 
+  /* ---------- tabs the plan hides (MaxxGPT #1019) ----------
+     MaxxGPT says a tab's menu is hidden on its web app too (gate.js hiddenTabs): the tab leaves the tab bar — the
+     button is taken out, not display:none, so .mx-tab:first-child / :last-child still centre the bar — and its panel
+     stays hidden. The list remembered from the last answer applies before the first tab opens, so a hidden tab does not
+     flash in; MaxxGPT's answer then sets it. A tab that is not hidden any more goes back to its place. A link to a
+     hidden tab (#launch) or a hidden tab in view opens the first tab left. */
+  var tabRefs = [];   // every tab button in the build's order, in the bar or not
+  var hiddenNow = [];
+  function tabEl(id) {
+    for (var i = 0; i < tabRefs.length; i++) if (tabRefs[i].dataset.mod === id) return tabRefs[i];
+    return document.getElementById("tab-" + id);
+  }
+  function isHidden(id) { return hiddenNow.indexOf(id) > -1; }
+  I.tabHidden = isHidden;
+  function firstShown() {
+    for (var i = 0; i < tabRefs.length; i++) if (!isHidden(tabRefs[i].dataset.mod)) return tabRefs[i].dataset.mod;
+    return null;
+  }
+  function applyHidden(list) {
+    var known = tabRefs.map(function (t) { return t.dataset.mod; });
+    var next = (list || []).filter(function (id) { return known.indexOf(id) > -1; });
+    if (next.length >= known.length) next = [];   // never an empty bar
+    var changed = next.join(",") !== hiddenNow.join(",");
+    hiddenNow = next;
+    var strip = document.querySelector(".mx-tabs");
+    tabRefs.forEach(function (t, i) {
+      var id = t.dataset.mod;
+      if (isHidden(id)) {
+        if (t.parentElement) t.remove();
+        var p = document.getElementById("panel-" + id);
+        if (p) p.hidden = true;
+      } else if (!t.parentElement && strip) {
+        var after = null;
+        for (var j = i + 1; j < tabRefs.length && !after; j++) if (tabRefs[j].parentElement === strip) after = tabRefs[j];
+        strip.insertBefore(t, after);
+      }
+    });
+    if (changed) {
+      if (current && isHidden(current)) {
+        /* MaxxGPT #1034: the tab in view was just hidden (an answer that came while the viewer is on the page). Its page
+           stops but stays as it was, so what was typed there comes back if the plan shows the tab again before the page
+           is reopened; the viewer is told why the tab went away instead of it vanishing without a word. */
+        var gone = tabName(current);
+        select(firstShown(), false);
+        if (gone) I.toast("เมนู " + gone + " ถูกปิดตามแพ็กเกจล่าสุด จึงย้ายมาที่ " + tabName(current), { ms: 8000 });
+      }
+      if (typeof I.handoffChanged === "function") I.handoffChanged();
+    }
+  }
+  function tabName(id) {
+    var t = id && tabEl(id);
+    var m = id ? infoOf(id) : {};
+    return (t && t.textContent.trim()) || m.title || id || "";
+  }
+
+  function setHash(id) {
+    try { history.replaceState(null, "", "#" + id); hashWorks = true; } catch (e) { hashWorks = false; /* a convenience only */ }
+  }
+
   function select(id, focusTab) {
+    if (isHidden(id)) {
+      id = firstShown();
+      // #1019: a link to a hidden tab while the first tab is already open: the address names the tab in view
+      if (id === current) { setHash(id); return; }
+    }
     if (id === current) return;
-    var tab = document.getElementById("tab-" + id);
+    var tab = tabEl(id);
     var panel = document.getElementById("panel-" + id);
-    if (!tab || !panel) return;
+    if (!tab || !panel || !tab.parentElement) return;
     if (current) {
       if (I.entry(current).mounted && !document.getElementById("panel-" + current).querySelector(".mx-gate")) I.deactivate(current);
-      var oldTab = document.getElementById("tab-" + current);
+      var oldTab = tabEl(current);
       var oldPanel = document.getElementById("panel-" + current);
       oldTab.setAttribute("aria-selected", "false");
       oldTab.tabIndex = -1;
@@ -3166,7 +3484,7 @@ body {
     revealTab(tab);
     current = id;
     openModule(id, panel);
-    try { history.replaceState(null, "", "#" + id); hashWorks = true; } catch (e) { hashWorks = false; /* a convenience only */ }
+    setHash(id);
   }
 
   function revealTab(tab) {
@@ -3275,6 +3593,7 @@ body {
         userAgent: navigator.userAgent,
         connectors: I.connectors ? I.connectors.info() : {},
         gate: I.gate ? { status: I.gate.state().status, reason: I.gate.state().reason || null, because: I.gate.state().because || null, code: (I.gate.state().error || {}).code || null } : null,
+        hiddenTabs: hiddenNow.slice(),
         errors: lastErrors(all),
         metaAccess: metaAccess(all),
         log: logForCopy(all),
@@ -3306,6 +3625,7 @@ body {
     };
     var menu = h("div", { class: "mx-menu mx-help-menu", role: "menu", "aria-label": "Help" },
       item("วิธีอัปเดต", "อัปเดตเว็บนี้เป็นรุ่นล่าสุด", openUpdateHelp),
+      I.gate.needed() ? recheckItem() : null,
       item("วินิจฉัย", "คัดลอกข้อมูลส่งทีม MaxxGPT เมื่อมีปัญหา", openDiagnostics));
     btn.parentElement.appendChild(menu);
     btn.setAttribute("aria-expanded", "true");
@@ -3317,6 +3637,42 @@ body {
     document.addEventListener("mousedown", helpMenu.outside, true);
     document.addEventListener("keydown", helpMenu.key, true);
     menu.querySelector(".mx-menu-item").focus();
+  }
+
+  /* MaxxGPT #1034: "ตรวจอีกครั้ง" in the Help menu, the same words and the same check as the button on a lock — for an
+     account with no locked tab, whose tabs follow an answer from before the team changed the menu. The menu stays open
+     while MaxxGPT answers (the item says it is checking), then a short line says what came of it. */
+  var rechecking = false;
+  function recheckItem() {
+    var h = I.h;
+    var name = h("span", { class: "mx-menu-name" });
+    var desc = h("span", { class: "mx-menu-id" });
+    var btn = h("button", { class: "mx-menu-item mx-recheck", type: "button", role: "menuitem" }, name, desc);
+    function draw() {
+      btn.disabled = rechecking;
+      btn.setAttribute("aria-busy", rechecking ? "true" : "false");
+      name.textContent = "";
+      if (rechecking) name.appendChild(h("span", { class: "spinner", "aria-hidden": "true" }));
+      name.appendChild(document.createTextNode(rechecking ? "กำลังตรวจ…" : "ตรวจอีกครั้ง"));
+      desc.textContent = rechecking ? "กำลังถามสิทธิ์ล่าสุดจาก MaxxGPT" : "ดึงสิทธิ์ตามแพ็กเกจล่าสุดจาก MaxxGPT";
+    }
+    btn.addEventListener("click", function () {
+      if (rechecking) return;
+      rechecking = true;
+      draw();
+      Promise.resolve(recheck()).then(done, done);
+    });
+    function done() {
+      rechecking = false;
+      if (btn.isConnected) { draw(); btn.focus(); }
+      var st = I.gate.state();
+      if (st.status === "open") I.toast("ตรวจแล้ว แท็บเป็นไปตามแพ็กเกจล่าสุด", { tone: "ok" });
+      else if (st.status === "grace" || st.reason === "unavailable" || st.reason === "connect") I.toast("ตรวจบัญชี MaxxGPT ไม่ได้ในตอนนี้ ลองอีกครั้งภายหลัง", { tone: "crit" });
+      else if (st.reason === "outdated") I.toast("ตรวจแล้ว ต้องอัปเดตเว็บก่อนใช้งาน", { tone: "crit" });
+      else I.toast("ตรวจแล้ว บัญชีนี้ยังใช้ Workspace ไม่ได้", { tone: "crit" });
+    }
+    draw();
+    return btn;
   }
 
   function openDiagnostics() {
@@ -3363,10 +3719,13 @@ body {
       I.entry(m.id).info = m;
       if (m.placeholder) MX.placeholder(m.id);
     });
-    tabs().forEach(function (t) {
+    tabRefs = tabs();
+    tabRefs.forEach(function (t) {
       t.addEventListener("click", function () { select(t.dataset.mod, false); });
       t.addEventListener("keydown", onTabKey);
     });
+    // #1019: the tabs hidden by MaxxGPT's last answer leave the bar before the first tab opens
+    if (I.gate.needed()) applyHidden(I.gate.hiddenTabs());
     if (I.gate.needed()) {
       I.connectors.onConsent(function () {
         if (!current || !needsGate(current)) return;
@@ -3376,16 +3735,19 @@ body {
       I.gate.onChange(function () {
         renderGraceBanner();
         renderLatest();
+        if (I.gate.state().status !== "pending") applyHidden(I.gate.hiddenTabs());
         if (!current) return;
         var panel = document.getElementById("panel-" + current);
         if (!needsGate(current)) return;
         if (I.gate.isOpen()) {
-          if (panel.querySelector(".mx-gate")) openModule(current, panel);
-        } else if (!I.entry(current).mounted) {
-          renderGate(panel);
+          // #990: a check that locks or unlocks the tab in view applies at once
+          if (panel.querySelector(".mx-gate") || (I.gate.tabLock && I.gate.tabLock(current))) openModule(current, panel);
+        } else if (!I.entry(current).mounted || I.gate.state().reason === "workspace") {
+          openModule(current, panel);
         }
       });
-      I.gate.check();
+      // #1034: the cached answer shows the tabs at once, then MaxxGPT is asked once more past the cache in the background
+      I.gate.check({ follow: true });
     }
     // a hand-off opens the receiving tab (src/core/handoff.js, owner 2026-10-03)
     I.selectTab = function (id) { select(id, false); };
@@ -3395,10 +3757,10 @@ body {
     checkUpdated();
     window.addEventListener("hashchange", function () {
       var id = location.hash.slice(1);
-      if (document.getElementById("tab-" + id)) select(id, false);
+      if (tabEl(id)) select(id, false);
     });
     var wanted = location.hash.slice(1);
-    select(document.getElementById("tab-" + wanted) ? wanted : site.modules[0].id, false);
+    select(tabEl(wanted) ? wanted : site.modules[0].id, false);
   };
 })();
 
@@ -7930,7 +8292,10 @@ function briefForFinder(){
   var k = basketKey(), angle = whoName(Number(k));
   return val("brief").trim() + (angle ? "\nกลุ่มเป้าหมาย (ad set " + k + "): " + angle : "");
 }
-$("btnFinder").hidden = !ctx.handoff.can("interest", "brief");
+/* MaxxGPT #1019: no link when the plan hides Interest Finder's tab (core handoff.js); set again when the tab bar changes */
+function showFinder(){ $("btnFinder").hidden = !ctx.handoff.can("interest", "brief"); }
+showFinder();
+if (ctx.handoff.onChange) ctx.handoff.onChange(showFinder);
 $("btnFinder").addEventListener("click", function(){ ctx.handoff.send("interest", "brief", { text: briefForFinder() }); });
 
 /* REWRITE 2026-09-27 (original lines 1964-2005): capabilities come from ctx, not from the Artifact runtime directly.
@@ -9062,7 +9427,10 @@ root.querySelector(".dock-bar").addEventListener("click", function(e){
 /* QA #632: ล้าง ends the editing, so the set's name leaves the box too (a new basket saved under it would meet the old set) */
 $("clear").addEventListener("click", function(){ basket.clear(); editing = null; editGen++; $("setname").value = ""; saveMsg(""); renderBasket(); renderSets(); });
 /* owner 2026-10-03: send the basket to Ad Launcher (src/core/handoff.js); the Launcher opens at step 05 */
-$("c-send").hidden = !ctx.handoff.can("launch", "interests");
+/* MaxxGPT #1019: no button when the plan hides Ad Launcher's tab (core handoff.js); set again when the tab bar changes */
+function showSend(){ $("c-send").hidden = !ctx.handoff.can("launch", "interests"); }
+showSend();
+if (ctx.handoff.onChange) ctx.handoff.onChange(showSend);
 $("c-send").addEventListener("click", function(){
   if (!basket.size) return;
   ctx.handoff.send("launch", "interests", Array.from(basket.values()).map(function(it){
@@ -15636,4 +16004,4 @@ api = { started: false, boot: function () { return boot(); }, follow: function (
 });
 })(MaxxConsole.defineModule, MaxxConsole.defineLogic);
 </script>
-<script>MaxxConsole._internal.boot({"id": "workspace", "title": "MaxxGPT Workspace", "version": "0.12.2", "channel": "release", "allowWrites": true, "optionalConnectors": ["drive"], "connectorTools": {"drive": ["download_file_content", "read_file_content", "search_files"], "maxxgpt": ["analysis_bad_inbox", "analysis_bad_lead", "analysis_bad_purchase", "create_ad_from_post", "daily_budget_account", "daily_budget_execute", "daily_budget_insights", "daily_budget_snapshot", "fatigue_report", "get_account_info", "get_dashboard_demographics", "get_delivery_status", "get_job", "get_post_preview", "get_video_preview", "list_ad_accounts", "list_advertiser_businesses", "list_page_posts", "list_pages", "search_interest", "suggest_interest", "upload_video_from_drive"], "meta": ["ads_account_get_activity_logs", "ads_activate_entity", "ads_create_ad", "ads_create_ad_set", "ads_create_campaign", "ads_create_creative", "ads_creative_upload_media", "ads_get_ad_account_custom_audiences", "ads_get_ad_accounts", "ads_get_ad_entities", "ads_get_ad_videos", "ads_get_datasets", "ads_update_entity"]}, "logicMode": {}, "changes": [{"version": "0.12.2", "date": "2026-12-05", "notes": ["บัญชีแพ็กเกจ FREE TRIAL เห็นหน้าล็อกที่บอกเหตุตรง ๆ ว่าแพ็กเกจนี้ยังใช้ Workspace ไม่ได้ พร้อมปุ่มเปิดเว็บ MaxxGPT (เดิมขึ้นกล่องเดียวกับแพ็กเกจหมดอายุที่ให้ต่ออายุหรือติดต่อทีม)", "ปุ่ม “ตรวจอีกครั้ง” บนหน้าล็อกถามบัญชีใหม่ทุกครั้งที่กด เพิ่งต่ออายุหรืออัปเกรดแพ็กเกจแล้ว รอสักครู่แล้วกดได้เลย"]}, {"version": "0.12.1", "date": "2026-12-04", "notes": ["Ad Launcher: แคมเปญยอดขาย (ทุกเป้าหมาย ทั้งไฟล์ใหม่และโพสต์เดิม) สร้างและเผยแพร่ได้แล้ว เดิมบางบัญชีชุดโฆษณาขึ้น “Product set is invalid” ตอนท้าย เพราะ Meta ใส่แคตตาล็อกสินค้าที่ไม่ได้เลือกให้แคมเปญเอง ตอนนี้หน้าเว็บสร้างแคมเปญยอดขายแบบไม่มีแคตตาล็อก และคำสั่งที่คัดลอกให้ Claude ก็ทำแบบเดียวกัน"]}, {"version": "0.12.0", "date": "2026-12-03", "notes": ["Ad Launcher: ใช้โพสต์เดิมของเพจกับเป้าหมาย ยอดขาย · ข้อความ: ยอดซื้อผ่านแชท ได้แล้ว (เดิมใช้ได้แค่ไฟล์ใหม่) โพสต์ที่ยังไม่มีปุ่มจะได้ปุ่ม “ส่งข้อความ” แบบเดียวกับเป้าหมายจำนวนบทสนทนา"]}, {"version": "0.11.2", "date": "2026-12-02", "notes": ["Ad Launcher: ตารางโพสต์ของแต่ละชุดโฆษณา (ขั้น 06) ปรับขนาดคอลัมน์ตามที่ว่างจริง บนจอใหญ่ที่ตารางอยู่คอลัมน์ซ้ายของหน้า 3 ชุดโฆษณาจึงอยู่ครบในกรอบ ไม่ต้องเลื่อนขวาหา"]}, {"version": "0.11.1", "date": "2026-12-01", "notes": ["ข้อมูลวินิจฉัย (Help → วินิจฉัย) กรองเลขและชื่อในบัญชีโฆษณาออกเข้มขึ้น ยังเห็นรหัส error ของ Meta ครบเหมือนเดิม"]}, {"version": "0.11.0", "date": "2026-12-01", "notes": ["Ad Launcher: ใช้โพสต์เดิมของเพจ เลือกได้ว่าโพสต์ไหนอยู่ชุดโฆษณาไหน ด้วยตารางในขั้น 06 (แถวละโพสต์ คอลัมน์ละชุดโฆษณา) · ปุ่มเติมให้: ทุกชุดได้ทุกโพสต์ / แบ่งตามลำดับ / ล้าง · โพสต์เดียวใส่ได้หลายชุด และไม่จำกัดจำนวนโพสต์ต่อชุด (สร้างได้ไม่เกิน 50 โฆษณาต่อครั้งเหมือนเดิม)", "Ad Launcher: รายการโพสต์โหลดทีละ 20 โพสต์ · ขั้น 03 ช่องจำนวนโฆษณาในชุดโฆษณาบอกจำนวนของแต่ละชุดเมื่อไม่เท่ากัน และคำอธิบายย้ายมาอยู่ใต้ช่อง"]}, {"version": "0.10.1", "date": "2026-12-01", "notes": ["ข้อมูลวินิจฉัย (Help → วินิจฉัย) บอกรหัสและข้อความ error จาก Meta พร้อมสิ่งที่หน้าเว็บกำลังทำตอนเกิดปัญหา ทีม MaxxGPT จึงหาสาเหตุได้เร็วขึ้น · หน้าต่างวินิจฉัยโชว์ข้อผิดพลาดล่าสุด 3 รายการ ส่งเป็นภาพหน้าจอก็พอ · ยังไม่มีเลขบัญชี อีเมล หรือชื่อในบัญชีโฆษณาของคุณ"]}, {"version": "0.10.0", "date": "2026-11-30", "notes": ["Ad Launcher: บัญชีที่ Meta เก็บโฆษณาที่สร้างใหม่เป็นฉบับร่าง หน้าจะเผยแพร่ให้ทันทีหลังสร้าง ได้แคมเปญจริงที่หยุดไว้ ไม่ต้องไปกดเผยแพร่เองใน Ads Manager · โฆษณาจากโพสต์เดิมของเพจใช้กับบัญชีแบบนี้ได้แล้ว", "Ad Launcher: ขั้น 01 มีช่องผู้ลงโฆษณา / ผู้ชำระเงินแบบเว็บ MaxxGPT พร้อมสถานะยืนยันธุรกิจ · เมื่อ Meta ขอผู้ลงโฆษณาที่ยืนยันแล้ว (โฆษณาที่ส่งถึงไทย) หน้าจะใช้ธุรกิจที่เลือก ถ้า Meta ไม่รับธุรกิจนั้น จะให้เลือกจากรายชื่อของ Meta ก่อนสร้างต่อ · ถ้าบัญชียังไม่มีผู้ลงโฆษณาที่ยืนยัน จะบอกวิธียืนยันพร้อมลิงก์", "Ad Launcher: ถ้า Facebook Ads ที่ต่อกับ claude.ai เข้าบัญชีที่เลือกไม่ได้ ขั้น 01 จะเตือนทันทีพร้อมวิธีเชื่อมต่อใหม่ ไม่ต้องรอไปรู้ตอนกดสร้าง", "Ad Launcher: ขั้น 02 ช่อง Pixel ขึ้นเฉพาะเป้าหมายที่นับผลด้วย Pixel และเลือกจากรายการในบัญชีได้เลย ไม่ต้องพิมพ์ ID · ปุ่มกับเหตุการณ์เรียงตรงกันแบบ Ads Manager", "Ad Launcher: ข้อผิดพลาดจาก Meta ขึ้นเป็นข้อความของ Meta พร้อมรหัส แทนข้อความดิบที่อ่านยาก", "สิ่งที่อาจเจอ: ครั้งแรกหลังอัปเดต claude.ai อาจถามอนุญาตให้หน้าเว็บใช้ MaxxGPT และ Facebook Ads อีกครั้ง กดอนุญาตเพื่อใช้ต่อ"]}, {"version": "0.9.1", "date": "2026-11-20", "notes": ["แท็บใหม่ Content Angle Ideas: ใส่ข้อมูลสินค้า แล้วให้ Claude หากลุ่มเป้าหมาย คิดไอเดียคอนเทนต์ 2 ชุด (Content Matrix และ Funnel) และเปลี่ยนไอเดียที่เลือกเป็นข้อความขาย บรีฟรูปภาพ และสคริปต์วิดีโอ ตรวจและแก้ได้ทีละขั้น", "Content Angle Ideas: แนบรูปสินค้าได้ Claude ดูรูปเพื่อเขียนบรีฟรูปภาพให้สินค้าในภาพตรงกับของจริง และได้ prompt พร้อมวางใน Gemini หรือ ChatGPT · claude.ai จะถามอนุญาตให้หน้านี้ส่งรูปให้ Claude หนึ่งครั้ง", "Content Angle Ideas: ตั้งขนาดภาพและความยาววิดีโอครั้งเดียวใช้กับทุกไอเดีย และกดร่างคอนเทนต์ทุกไอเดียได้ในปุ่มเดียว · งานบันทึกไว้ ปิดหน้าแล้วกลับมาทำต่อได้ ปุ่มที่จะทำให้ไอเดียที่เลือกหรือคอนเทนต์ที่ร่างไว้หายจะถามก่อนทุกครั้ง"]}, {"version": "0.8.2", "date": "2026-11-18", "notes": ["Interest Finder: ปุ่มบันทึกทับชุดนี้ย้ายมาข้างบันทึกเป็นชุดใหม่ และเปลี่ยนชื่อชุดได้ (เปิดชุด แก้ชื่อ แล้วกดบันทึกทับชุดนี้) · คลิกแถวบนของตะกร้าเพื่อกาง / หุบรายการ"]}, {"version": "0.8.1", "date": "2026-11-13", "notes": ["Ad Launcher: ปุ่ม \"ส่งข้อความ\" และ \"WhatsApp\" เลือกได้เฉพาะเป้าหมายแชท เป้าหมายอื่นจะเป็นสีเทา ถ้าเคยเลือกไว้แล้วเปลี่ยนเป้าหมาย ปุ่มจะกลับเป็นอัตโนมัติ ชุดโฆษณาที่พาคนไปเว็บจึงไม่ถูก Meta ปฏิเสธเพราะปุ่มแชท"]}, {"version": "0.8.0", "date": "2026-11-13", "notes": ["Ad Launcher: รายการเป้าหมายในขั้น 02 ตรงกับ Ads Manager แล้ว ตัดเป้าหมายที่ Meta เลิกใช้หรือสร้างจากหน้านี้ไม่ได้ออก เช่น การกดถูกใจเพจ ฟอร์มลีด การโทร และโปรโมทแอป · หัวช่องเปลี่ยนเป็น \"Performance goal\" ตาม Ads Manager", "Ad Launcher: แต่ละเป้าหมายส่งปลายทางแบบที่ Meta รับ ชุดโฆษณาที่เคยสร้างไม่ผ่านจึงสร้างได้แล้ว เช่น ลูกค้าเป้าหมายนับผลเป็นลีด การมีส่วนร่วมกับโพสต์และวิดีโอสร้างได้ถึงโฆษณา · การเข้าชมแบบการเข้าถึงต้องใส่ลิงก์เว็บ", "Ad Launcher: การมีส่วนร่วม + คอนเวอร์ชันบนเว็บ มีช่องเลือกเหตุการณ์ที่ใช้นับผลใต้ช่อง Pixel ต้องเลือกก่อนกดสร้าง", "Ad Launcher: เป้าหมายวิดีโอต้องใช้ไฟล์วิดีโอทุกโฆษณา ถ้าเลือกรูปหรือวางลิงก์ไฟล์เอง ปุ่มสร้างจะบอกให้เปลี่ยนก่อน", "Ad Launcher: ปุ่ม CTA ใช้คำเดียวกับ Facebook และเพิ่ม \"ไม่ใช้ปุ่ม\" กับ \"ดูรายละเอียด\" สำหรับโฆษณาจากไฟล์ใหม่", "Ad Launcher: เป้าหมายแชทใช้ปุ่มส่งข้อความเสมอ · โฆษณาจากโพสต์เดิมที่ไม่ได้พาคนไปเว็บหรือแชทใช้ปุ่มของโพสต์ ช่องปุ่มขึ้น \"ใช้ปุ่มของโพสต์\" และไม่มีช่องลิงก์"]}, {"version": "0.7.7", "date": "2026-10-30", "notes": ["Creative Fatigue: โฆษณาในบัญชีที่ Meta จำกัด เช่น ค้างชำระ นับเป็นหยุดส่งแล้ว พร้อมบอกเหตุในแถว", "โฆษณาที่หยุดส่งแล้วไม่ประมาณ \"เหลืออีก\" อีกต่อไป", "การ์ด \"ข้อมูลยังไม่พอ\" นับจากโฆษณาที่ใช้จ่ายถึงขั้นต่ำ จึงไม่เป็น 0 ที่ค่าเริ่มต้นอีก ตัวเลขอาจมากกว่าแถวในตาราง", "กราฟ CTR บอกว่าระดับวัดจากค่าเฉลี่ย 3 วันล่าสุด และหัวกราฟพูดถึงเส้นประเฉพาะตอนที่มีเส้น", "คำอธิบาย \"ต้องเปลี่ยนภายในสัปดาห์นี้\" ตรงกับวิธีนับจริงแล้ว"]}, {"version": "0.7.6", "date": "2026-10-29", "notes": ["เปลี่ยนโลโก้ MaxxGPT ที่หัวเว็บเป็นสีขาวให้ตรงกับเว็บ MaxxGPT"]}, {"version": "0.7.5", "date": "2026-10-27", "notes": ["บัญชี MaxxGPT ที่สมัครแล้วแต่ยังไม่ได้ผูกบัญชีโฆษณา (ยังไม่เริ่มทดลองฟรี) หน้าเว็บจะบอกให้ไปเชื่อม Meta และผูกบัญชีโฆษณาที่เว็บ MaxxGPT ก่อน พร้อมปุ่มเปิดเว็บ แทนข้อความว่าแพ็กเกจหมดอายุ · ผูกเสร็จแล้วกดลองอีกครั้งใช้งานได้ทันที"]}, {"version": "0.7.4", "date": "2026-10-26", "notes": ["Ad Launcher: ถ้าดึงไฟล์จาก Google Drive ไม่ได้ หน้าจะบอกว่าต้องเช็กอะไร เช่น บัญชี Google ที่ต่อไว้มองไม่เห็นโฟลเดอร์ หรือยังไม่ได้กดอนุญาตให้ใช้ Google Drive", "ข้อมูลวินิจฉัย (Help → วินิจฉัย) มีข้อผิดพลาดล่าสุดด้วย ส่งให้ทีม MaxxGPT แล้วตรวจหาสาเหตุได้เร็วขึ้น"]}, {"version": "0.7.3", "date": "2026-10-23", "notes": ["Kill Switch: แอด CPAS (แคตตาล็อกที่แชร์) ที่ยิงเพื่อการซื้อ ตัดสินด้วยยอดขาย ต้นทุนต่อยอดขาย และ ROAS จากแคตตาล็อกแล้ว เมื่อเลือก \"เน้นยอดขาย\" · ชุดที่ยิงเพื่อหยิบใส่ตะกร้ายังไม่ถูกตัดสิน"]}, {"version": "0.7.2", "date": "2026-10-23", "notes": ["Creative Fatigue: โฆษณาที่ปิดที่แคมเปญหรือชุดโฆษณา จบแล้ว หรือไม่ผ่านอนุมัติ ไม่ขึ้นเป็นตัวที่ต้องเปลี่ยนแล้ว · ย้ายไปอยู่ใน \"แสดงตัวที่หยุดส่งแล้ว\" พร้อมบอกเหตุผล เช่น ปิดที่แคมเปญ", "สิ่งที่อาจเจอ: เปิดหน้าครั้งแรกหลังอัปเดตอาจมีหน้าต่างขออนุญาตให้ MaxxGPT อ่านสถานะการนำส่งของโฆษณา · ก่อนตาราง Creative Fatigue ขึ้นจะเห็น \"กำลังเช็กสถานะการนำส่ง\" สักครู่"]}, {"version": "0.7.1", "date": "2026-10-21", "notes": ["Kill Switch: คำอธิบายใต้ตารางเกณฑ์ตรงกับการตัดสินแล้ว (ใช้เงินแล้วไม่ได้ผลลัพธ์นับเป็น 0)"]}, {"version": "0.7.0", "date": "2026-10-21", "notes": ["Kill Switch ตั้งเกณฑ์ตามแบบบัญชีได้แล้ว (เน้นยอดขาย ทักแชท หรือลีด) และติ๊กเลือกเฉพาะเกณฑ์ที่จะใช้ · ค่าที่ตั้งเดิมย้ายเข้าตารางใหม่ให้เอง · เปลี่ยนบัญชีแล้วกดปุ่มเดียวใช้เกณฑ์เดิมได้ · เป้าหมายที่ไม่เอามาตัดสินเลือกจากรายการภาษาไทย", "Kill Switch ตัดสินแม่นขึ้น: แอดทักแชทและลีดใช้เกณฑ์ของตัวเอง ไม่โดนเสนอปิดเพราะยอดขายเป็น 0 · ดูเฉพาะแอดที่กำลังส่งโฆษณาอยู่ · ใช้เงินแล้วไม่ได้ผลลัพธ์เลยนับเป็น 0 · ตัวที่ไม่มีข้อมูลให้ตัดสินแยกไว้ให้ดูเอง", "สิ่งที่อาจเจอ: ถ้าเคยตั้งเพดานต้นทุนไว้ แอดคลิก วิดีโอ และแอด CPAS ที่ผลลัพธ์เป็นการหยิบสินค้าใส่ตะกร้าจะไม่ถูกตัดสินแล้ว", "Ad Launcher: เป้าหมายการมีส่วนร่วมเริ่มที่ \"ข้อความ: จำนวนบทสนทนา\"", "เมนู \"เปลี่ยนบัญชี\" ไม่ล้นขอบจอแล้ว"]}, {"version": "0.6.2", "date": "2026-10-20", "notes": ["หลังอัปเดต แถบด้านบนสั้นลง แสดงของใหม่ของรุ่นล่าสุด ส่วนรุ่นก่อนหน้าที่ข้ามมาพับไว้ในบรรทัดเดียว กดดูได้ทีละรุ่น"]}, {"version": "0.6.1", "date": "2026-10-15", "notes": ["แถบแจ้งรุ่นใหม่บอกชัดขึ้นว่าอัปเดตแล้วได้อะไร และข้อมูลที่บันทึกไว้ยังอยู่ครบ · กล่องวิธีอัปเดตไม่แสดงรายการของรุ่นที่ใช้อยู่ปนมาแล้ว อัปเดตเสร็จหน้าจะบอกว่ารุ่นใหม่มีอะไร"]}, {"version": "0.6.0", "date": "2026-10-14", "notes": ["Ad Launcher: ยิงแอดจากโพสต์เดิมของเพจได้แล้ว เลือก \"โพสต์เดิมของเพจ\" ในขั้น 06 แล้วติ๊กโพสต์ที่อยากบูสต์ได้หลายโพสต์ ยอดไลก์ คอมเมนต์ และแชร์รวมอยู่ที่โพสต์เดิม", "Ad Launcher: เลือกได้ว่าทุกชุดโฆษณาได้ทุกโพสต์ หรือแบ่งโพสต์ให้แต่ละชุดโฆษณา · กล่องยืนยันบอกโพสต์ของแต่ละชุดโฆษณา", "Ad Launcher: โฆษณาจากโพสต์สร้างเหมือนโฆษณาจากไฟล์ ใช้ได้ทั้งสองโหมด หน้ารอจน Meta ประมวลผลชุดโฆษณาเสร็จก่อนสร้าง ถ้า Meta ยังไม่พร้อมจะรอแล้วลองใหม่ให้เอง · เว้นชื่อแคมเปญว่างไว้ Claude ตั้งจากโพสต์ที่เลือก", "สิ่งที่อาจเจอ: ครั้งแรกที่ใช้โพสต์เดิม claude.ai จะขออนุญาตให้หน้าใช้เครื่องมือของ MaxxGPT เพิ่ม · โพสต์ที่ Meta ไม่ให้โปรโมต หรือไม่เข้ากับเป้าหมาย (เช่น เป้าหมายวิดีโอแต่เป็นโพสต์รูป) จะเลือกไม่ได้และบอกเหตุผล"]}, {"version": "0.5.0", "date": "2026-10-14", "notes": ["Ad Launcher กลุ่มเป้าหมาย: Claude เลือก interest จากหัวข้อที่ Meta มีจริง คัดตัวที่เข้ากับสินค้าใส่ให้แต่ละชุดโฆษณาพร้อมบอกเหตุผล เอาออกหรือเพิ่มเองได้ · เลือกประเทศได้ · ตั้งกลุ่มคน อายุ และเพศ แยกแต่ละชุดโฆษณาได้ เว้นว่างไว้ Claude คิดให้", "Ad Launcher รูปและแคปชั่น: การ์ดแคปชั่นมีรูปของโฆษณาคู่กับข้อความ วิดีโอแสดงภาพปก · เลือกไฟล์ของแต่ละโฆษณาเอง หรือให้ Claude จับคู่รูปกับชุดโฆษณา · Claude ร่างแคปชั่นโดยดูตัวหนังสือบนรูป ร่างหลายความยาวให้ Meta ลองว่าแบบไหนได้ผล และไม่แต่งตัวเลขหรือคำสัญญาที่บรีฟไม่มี", "Ad Launcher การสร้าง: เลือกได้ในขั้น 02 ว่า \"สร้างแล้วปิดแคมเปญไว้\" (งบเริ่มเดินเมื่อกดเปิดแคมเปญใน Ads Manager) หรือ \"สร้างแล้วเปิดยิงเลย\" · ไม่มีโหมด DRY RUN แล้ว · สร้างได้ครั้งละไม่เกิน 50 โฆษณาและ 50 ชุดโฆษณา หน้ารอจน Meta ประมวลผลแต่ละชุดโฆษณาเสร็จก่อนสร้างโฆษณา ลดโฆษณาที่ติด error", "Ad Launcher ชื่อและกล่องยืนยัน: พิมพ์ชื่อแคมเปญเอง หรือเว้นว่างไว้ให้ Claude ตั้งตอนกดสร้าง · กล่องยืนยันเห็นชื่อแคมเปญ งบ และกลุ่มคนของแต่ละชุดโฆษณาก่อนกด · ชื่อชุดโฆษณาบอกกลุ่มคนของชุดนั้น · ขั้น 04 เป็นภาษาไทย · ปุ่ม \"คัดลอกคำสั่ง\" อยู่ใน \"ดูคำสั่งสำหรับ Claude\" ใต้ปุ่มสร้าง ใช้เมื่อปุ่มสร้างทำไม่ได้ (ปลั๊กอินไม่มีสกิล maxxgpt-artifact-launch แล้ว)", "Interest Finder: \"ค้นด้วย Claude\" ขึ้นตัวที่เข้ากับสินค้าก่อนพร้อมเหตุผล และส่งไป Ad Launcher ได้ถูกประเภท · กดไล่ดูหัวข้อพฤติกรรม ตำแหน่งงาน หรือเหตุการณ์ในชีวิต ได้หัวข้อที่เกี่ยวข้องตรงขึ้น", "แท็บอื่น: Budget Scaling · Kill Switch จำค่าที่ตั้งแยกตามบัญชี ไม่เพิ่มงบซ้ำ และไม่ปิดชุดโฆษณาที่มีคนเปิดกลับเองวันนี้ · Creative Fatigue · Audience Heatmap บอกช่วงวันของข้อมูล เงินเป็นบาท และบอกเมื่อข้อมูลยังไม่พอหรือเป็นข้อมูลเก่า", "สิ่งที่อาจเจอ: ครั้งแรกที่ใช้รูปจาก Google Drive อาจมีหน้าต่างขออนุญาตเพิ่ม · วิดีโอต้องแชร์แบบ \"ทุกคนที่มีลิงก์\" จึงจะเห็นภาพปก · บางบัญชี Meta สร้างเป็นฉบับร่าง ต้องกดเผยแพร่ใน Ads Manager เอง (โหมดปิดแคมเปญไว้ หน้าตั้งแคมเปญให้หยุดไว้ก่อน)"]}, {"version": "0.3.0", "date": "2026-10-04", "notes": ["Ad Launcher: ปุ่ม “สร้างแคมเปญจริง” กลับมาแทนปุ่ม “สั่งให้ Claude สร้าง” หน้าสร้างแคมเปญเองโดยไม่ต้องมีแชทของ Claude เปิดรับ และถามยืนยันหนึ่งครั้งก่อนสร้าง ครั้งแรกจะขออนุญาตให้หน้าสร้างใน Meta ads", "Ad Launcher โหมด CREATE: หยุดไว้แค่แคมเปญ ส่วน ad set และโฆษณาเปิดรอไว้ กดเปิดแคมเปญที่เดียวใน Ads Manager ก็เริ่มยิง", "Ad Launcher: อัปโหลดรูปเข้าบัญชีโฆษณาก่อนเริ่มสร้าง ถ้าไฟล์ใน Drive ไม่ได้แชร์แบบ “ทุกคนที่มีลิงก์” หน้าจะหยุดก่อนสร้างอะไร", "Ad Launcher ขั้น 06: ติ๊กเลือกไฟล์จาก Drive ที่จะใช้ได้ รายการเรียงตามชื่อ มีตัวกรอง ทั้งหมด / รูป / วิดีโอ ตอนเปิดโฟลเดอร์หน้าติ๊กรูปให้ตามจำนวน ad ที่ต้องใช้ แต่ละไฟล์บอกว่าไป ad ไหน ไฟล์น้อยกว่า ad จะวนใช้ซ้ำ · วิดีโอในโฟลเดอร์ไม่ทำให้ปุ่มสร้างหยุดแล้ว เว้นแต่ติ๊กวิดีโอ (สร้างจากวิดีโอได้รอบหน้า)", "Ad Launcher: ตั้งอายุต่ำสุดเกิน 25 ได้แล้ว ตอนเปิด Advantage+ จะใช้ 25 เป็นอายุขั้นต่ำ และส่งช่วงอายุที่ตั้งไว้เป็นคำแนะนำ (Meta ไม่รับอายุขั้นต่ำเกิน 25 เมื่อเปิด Advantage+)", "Ad Launcher เรียงขั้นใหม่ตามลำดับของ Meta เหลือ 6 ขั้น: บัญชีและเพจ · เป้าหมาย · สินค้าและบรีฟ · โครงสร้างและงบ (มีชื่อแคมเปญ) · กลุ่มเป้าหมาย · รูป วิดีโอ และแคปชั่น", "Ad Launcher: แคปชั่นอยู่คู่กับไฟล์ในขั้น 06 โฆษณาละการ์ด (ข้อความหลัก + พาดหัว) แยกแท็บทีละ ad set · ทุกโฆษณาต้องมีข้อความหลัก ยังว่าง = ปุ่มสร้างหยุดและบอกว่า ad ไหน · ปุ่ม Claude ร่างให้ทุก ad หรือเฉพาะที่ว่าง (ยังไม่ได้ดูรูป) · ชื่อแคมเปญอยู่ขั้น 04 ว่างไว้ = “แคมเปญ <วันที่>” มีปุ่มให้ Claude ตั้งชื่อแยก · เลิกเอาบรรทัดแรกของบรีฟไปเป็นชื่อและข้อความโฆษณา", "Ad Launcher ขั้น 03: กล่องบรีฟสูง 5 บรรทัด", "Ad Launcher: ปุ่มสร้างแคมเปญจริงกับปุ่มยืนยันเป็นสีทอง เป็นสีแดงเฉพาะโหมดสร้างแล้วเปิดยิงทันที · ปุ่ม “ให้ Claude ตั้งชื่อ” อยู่ข้างช่องชื่อแคมเปญ", "Ad Launcher ขั้น 06: การ์ดแคปชั่นเรียงแถวละ 2 ใบเมื่อจอกว้างพอ (กว้างใกล้ข้อความในฟีดมือถือ) · กล่องข้อความหลักสูง 5 บรรทัด และขยายตามข้อความได้ถึง 10 บรรทัด", "Ad Launcher: มีหลาย ad set เลือกได้ว่าจะแยกกลุ่มแต่ละ ad set หรือใช้กลุ่มเดียวกันทุก ad set · แยกกลุ่มแล้วแต่ละ ad set เป็นแท็บ แท็บที่เปิดอยู่คือที่รับ interest", "Ad Launcher: ปุ่มเสนอคำค้นค้นให้ทุกคำแล้วเรียงผลให้ · แบบแยกกลุ่ม Claude คิดกลุ่มให้ทุก ad set และติ๊กตัวที่ตรงที่สุดไว้ชุดละไม่เกิน 4 ตัว ชุดที่ไม่เจอจะบอกให้ค้นเอง · ตัวแถมที่ Meta เติมท้ายคำตอบไม่ติดมา หมวดประชากรและพฤติกรรมที่ Meta หาเจอจากคำยังอยู่ · กล่องยืนยันก่อนสร้างแสดงชื่อ interest ของทุกชุด", "Interest Finder: ตัวแถมที่ Meta เติมท้ายคำตอบ (Facebook access, Friends of …, Birthday in …) ซ่อนไว้ก่อน กดชิป “ซ่อนตัวแถมของ Meta” เพื่อดูท้ายรายการ · หมวดประชากรและพฤติกรรมที่ Meta หาเจอจริงไม่ติดป้าย “กว้างทั่วไป” อีก · ใช้ตัวตรวจเดียวกับ Ad Launcher", "Ad Launcher ขั้น 05: ปุ่ม Claude อยู่แถวเดียวกับช่องค้น และลิงก์ “ค้นละเอียดใน Interest Finder ↗” อยู่บรรทัดหัวข้อ (ชี้ค้างไว้จะมีคำอธิบาย) พาบรีฟ (และชื่อกลุ่มของแท็บที่เปิดอยู่) ไปใส่ในช่อง “ให้ Claude หาให้” ของ Interest Finder ไม่ต้องพิมพ์ซ้ำ ติ๊กแล้วกด “ส่งไป Ad Launcher” จะกลับเข้าแท็บที่เปิดอยู่ · ปุ่มเสนอคำค้นกับ Interest Finder ใช้กฎเลือกคำค้นชุดเดียวกัน", "Ad Launcher ขั้น 01: เหลือเมนูบัญชีโฆษณาเมนูเดียว บัญชีเริ่มต้นใน MaxxGPT มีคำว่า “— บัญชีเริ่มต้น” ต่อท้าย ใต้เมนูบอก ID · สกุลเงิน · เขตเวลา เพจก็เลือกได้ทันที (มี “— เพจเริ่มต้น”) · พิมพ์ Account ID หรือ Page ID เองได้จากลิงก์ใต้เมนู · ไม่มีการ์ด ปุ่มใช้บัญชีอื่น และงบขั้นต่ำในขั้นนี้แล้ว (ขั้นงบยังเตือนเหมือนเดิม) · แถบสถานะเรียง MaxxGPT · Meta ads · Google Drive", "ทุกแท็บ: บัญชีที่เลือกไว้จำแค่ระหว่างเปิดหน้านี้ เลือกในแท็บหนึ่งแท็บอื่นยังตาม แต่เปิดหน้าใหม่จะเริ่มที่บัญชีเริ่มต้นใน MaxxGPT เสมอ (เดิมจำข้ามวัน บัญชีที่เคยเลือกเลยบังบัญชีเริ่มต้น)", "Ad Launcher: ช่องบรีฟขอสินค้าและรุ่นในบรรทัดแรก ถ้าบรีฟไม่บอกว่าขายอะไร Claude จะไม่เดาคำค้น interest และหน้าจะบอกให้ใส่สินค้าก่อน", "Ad Launcher: ช่องปุ่ม CTA ย้ายไปอยู่ใต้ลิงก์ปลายทาง ใต้ช่องงบบอกแค่ “ต่อแคมเปญ” หรือ “ต่อ ad set”", "Ad Launcher: ปุ่มสร้างทำโฆษณาวิดีโอได้แล้ว ตอนเปิดโฟลเดอร์ติ๊กไฟล์ตามลำดับชื่อทั้งรูปและวิดีโอ · ตอนสร้างส่งวิดีโอเข้าบัญชีผ่าน Meta แล้วรอจน Meta แปลงไฟล์เสร็จก่อนสร้างแคมเปญ ถ้า Meta ดึงไฟล์ไม่ได้จะส่งผ่าน MaxxGPT แทน ไม่ส่งซ้ำ รอได้ถึง 10 นาที · วิดีโอที่อยู่ในบัญชีแล้ว (ชื่อไฟล์เดียวกัน) ใช้ตัวเดิม · รูปปกใช้ภาพที่ Meta ทำให้ (160×160) · ต้องอนุญาตให้หน้าใช้ tool เพิ่ม 3 ตัว", "Ad Launcher: คำสั่งที่คัดลอกให้ลิงก์ดาวน์โหลดตรงของวิดีโอกับ Drive id และบอกลำดับการส่งวิดีโอทางเดียว (Meta ก่อน MaxxGPT เมื่อ Meta ตอบ error) กันวิดีโอซ้ำในบัญชี", "ถ้าปุ่มหยุดเพราะ error ที่หน้าไม่รู้จัก ให้กด “คัดลอกคำสั่ง” ไปวางในแชทของ Claude"]}, {"version": "0.2.1", "date": "2026-10-04", "notes": ["Ad Launcher: คำสั่งที่ส่งให้ Claude มีอายุและเพศที่ตั้งไว้ในขั้น 05 แล้ว (เดิมไม่ได้ส่งไป Claude ต้องเลือกเอง)", "Ad Launcher: Claude สร้าง ad set แบบ Advantage+ ปิดก่อน แล้วเปิดทีหลัง จึงไม่ติด error เรื่องอายุขั้นต่ำของไทย (1870249) เมื่อใส่ interest"]}, {"version": "0.2.0", "date": "2026-10-03", "notes": ["Ad Launcher เป็นแท็บแรก และ Claude เป็นคนสร้างแคมเปญเมื่อกด “สั่งให้ Claude สร้าง” (หน้าเว็บไม่สร้างเองแล้ว) กด “คัดลอกคำสั่ง” ไปวางในแชทเองก็ได้", "Ad Launcher: เลือกเพจได้โดยไม่ต้องเลือกบัญชีก่อน รายการเพจมาจากที่ผูกไว้ใน MaxxGPT และพิมพ์ Account ID หรือ Page ID เองได้", "Interest Finder: ปุ่ม “ส่งไป Ad Launcher” ส่ง interest ที่เลือกไว้ไปใส่ ad set ใน Ad Launcher", "ทุกแท็บที่มีแถบบัญชีใช้บัญชีเดียวกัน เลือกบัญชีที่แท็บไหน แท็บอื่นเปลี่ยนตาม และเลือกได้เฉพาะบัญชีที่ผูกกับ MaxxGPT", "Kill Switch และ Budget Scaling เปลี่ยนบัญชีได้แล้ว เปลี่ยนแล้วกลับเป็นโหมดวิเคราะห์อย่างเดียวและต้องตรวจใหม่", "Budget Scaling: กด “เพิ่มงบตัวนี้” ทีละแถวได้ และต้องสลับเป็น “พร้อมปรับงบจริง” ก่อนทุกครั้ง เหมือน Kill Switch", "ปุ่ม Help ที่หัวเว็บรวมวิธีอัปเดตกับการวินิจฉัยไว้ที่เดียว"]}, {"version": "0.1.1", "date": "2026-10-03", "notes": ["Audience Heatmap: เลือกดูบัญชีโฆษณาอื่นที่ผูกไว้ใน MaxxGPT ได้จากแถบบัญชี (ปุ่ม “เปลี่ยนบัญชี”) หน้านี้จำบัญชีที่เลือกไว้ให้", "Audience Heatmap: เวลา “อัปเดตล่าสุด” เป็นเวลาที่ MaxxGPT ดึงข้อมูลจาก Meta จริง"]}, {"version": "0.1.0", "date": "2026-10-03", "notes": ["Creative Fatigue: MaxxGPT ดึงผลรายวันและประเมินความล้าให้เอง แท็บนี้ไม่ต้องใช้ connector Meta ads แล้ว และเลือกได้เฉพาะบัญชีโฆษณาที่ผูกไว้ใน MaxxGPT", "Ad Launcher: รายการ “บัญชีอื่น” และเพจ มาจากที่ผูกไว้ใน MaxxGPT", "ถ้าแท็บ Creative Fatigue ขึ้นว่ายังไม่ได้รับอนุญาตให้ใช้เครื่องมือของ MaxxGPT ให้พิมพ์ “อัปเดตเว็บ MaxxGPT” ในแชทของ Claude อีกครั้ง"]}], "updatePhrase": "อัปเดตเว็บ MaxxGPT", "modules": [{"id": "launch", "title": "Ad Launcher", "version": "1.8.1", "placeholder": false, "gated": true, "writes": true, "logic": [], "connectors": {"maxxgpt": {"reads": ["search_interest", "list_ad_accounts", "list_pages", "daily_budget_account", "get_job", "get_video_preview", "list_page_posts", "get_post_preview", "list_advertiser_businesses"], "writes": ["upload_video_from_drive", "create_ad_from_post"]}, "meta": {"reads": ["ads_get_ad_accounts", "ads_get_ad_account_custom_audiences", "ads_get_datasets", "ads_get_ad_entities", "ads_get_ad_videos"], "writes": ["ads_creative_upload_media", "ads_create_campaign", "ads_create_ad_set", "ads_update_entity", "ads_create_creative", "ads_create_ad", "ads_activate_entity"]}, "drive": {"reads": ["search_files", "read_file_content", "download_file_content"], "writes": []}}, "optionalConnectors": ["drive"], "capabilities": ["sample"], "page": true, "sends": {"interest": ["brief"]}, "receives": ["interests"]}, {"id": "interest", "title": "Interest Finder", "version": "1.3.0", "placeholder": false, "gated": true, "writes": false, "logic": [], "connectors": {"maxxgpt": {"reads": ["search_interest", "suggest_interest"], "writes": []}}, "optionalConnectors": [], "capabilities": ["db", "sample", "downloads"], "page": true, "sends": {"launch": ["interests"]}, "receives": ["brief"]}, {"id": "content-angle-ideas", "title": "Content Angle Ideas", "version": "1.0.1", "placeholder": false, "gated": true, "writes": false, "logic": [], "connectors": {}, "optionalConnectors": [], "capabilities": ["sample-images"], "page": true, "sends": {}, "receives": []}, {"id": "heatmap", "title": "Audience Heatmap", "version": "1.1.0", "placeholder": false, "gated": true, "writes": false, "logic": ["heatmap.rank"], "connectors": {"maxxgpt": {"reads": ["get_dashboard_demographics", "get_account_info", "list_ad_accounts"], "writes": []}}, "optionalConnectors": [], "capabilities": ["sample"], "page": true, "sends": {}, "receives": []}, {"id": "fatigue", "title": "Creative Fatigue", "version": "1.3.1", "placeholder": false, "gated": true, "writes": false, "logic": [], "connectors": {"maxxgpt": {"reads": ["list_ad_accounts", "fatigue_report", "get_job", "get_delivery_status"], "writes": []}}, "optionalConnectors": [], "capabilities": ["db"], "page": true, "sends": {}, "receives": []}, {"id": "budget-scaling", "title": "Budget Scaling", "version": "1.1.1", "placeholder": false, "gated": true, "writes": true, "logic": ["budgetscaling.evaluate"], "connectors": {"maxxgpt": {"reads": ["daily_budget_account", "list_ad_accounts", "daily_budget_snapshot", "daily_budget_insights", "get_job"], "writes": ["daily_budget_execute"]}, "meta": {"reads": ["ads_account_get_activity_logs", "ads_get_ad_entities"], "writes": ["ads_update_entity", "ads_activate_entity"]}}, "optionalConnectors": [], "capabilities": ["db"], "page": true, "sends": {}, "receives": []}, {"id": "kill-switch", "title": "Kill Switch", "version": "1.3.1", "placeholder": false, "gated": true, "writes": true, "logic": ["killswitch.candidates"], "connectors": {"maxxgpt": {"reads": ["get_account_info", "list_ad_accounts", "analysis_bad_inbox", "analysis_bad_lead", "analysis_bad_purchase", "daily_budget_insights", "get_job"], "writes": []}, "meta": {"reads": ["ads_get_ad_entities", "ads_account_get_activity_logs"], "writes": ["ads_update_entity"]}}, "optionalConnectors": [], "capabilities": ["db"], "page": true, "sends": {}, "receives": []}]});</script>
+<script>MaxxConsole._internal.boot({"id": "workspace", "title": "MaxxGPT Workspace", "version": "0.14.2", "channel": "release", "allowWrites": true, "optionalConnectors": ["drive"], "connectorTools": {"drive": ["download_file_content", "read_file_content", "search_files"], "maxxgpt": ["analysis_bad_inbox", "analysis_bad_lead", "analysis_bad_purchase", "create_ad_from_post", "daily_budget_account", "daily_budget_execute", "daily_budget_insights", "daily_budget_snapshot", "fatigue_report", "get_account_info", "get_dashboard_demographics", "get_delivery_status", "get_job", "get_post_preview", "get_video_preview", "list_ad_accounts", "list_advertiser_businesses", "list_page_posts", "list_pages", "search_interest", "suggest_interest", "upload_video_from_drive"], "meta": ["ads_account_get_activity_logs", "ads_activate_entity", "ads_create_ad", "ads_create_ad_set", "ads_create_campaign", "ads_create_creative", "ads_creative_upload_media", "ads_get_ad_account_custom_audiences", "ads_get_ad_accounts", "ads_get_ad_entities", "ads_get_ad_videos", "ads_get_datasets", "ads_update_entity"]}, "logicMode": {}, "changes": [{"version": "0.14.2", "date": "2026-12-18", "notes": ["แท็บที่ถูกปิดตามแพ็กเกจระหว่างเปิดดูอยู่ จะเหลือแค่ชื่อแท็บกับกล่องแจ้ง ไม่มีชื่อบัญชีหรือปุ่มรีเฟรชค้างอยู่ด้านบนอีก"]}, {"version": "0.14.1", "date": "2026-12-18", "notes": ["เปลี่ยนแพ็กเกจหรือเมนูแล้ว เปิดหน้าใหม่แท็บจะเปลี่ยนตามเองภายในไม่กี่วินาที ไม่ต้องรอนาน · เพิ่มปุ่ม \"ตรวจอีกครั้ง\" ในเมนู Help ไว้ดึงสิทธิ์ล่าสุดได้ทุกเมื่อ"]}, {"version": "0.14.0", "date": "2026-12-17", "notes": ["แท็บที่แพ็กเกจไม่รวม และเมนูเดียวกันบนเว็บก็ใช้ไม่ได้ จะมีปุ่มติดต่อทีมขายแทนปุ่มเปิดเว็บ · ชื่อเมนูในกล่องไม่ขึ้นบรรทัดใหม่กลางคำแล้ว"]}, {"version": "0.13.0", "date": "2026-12-14", "notes": ["แพ็กเกจที่ไม่รวม Workspace เห็นหน้าล็อกที่บอกชื่อแพ็กเกจ พร้อมปุ่มเปิดเว็บ MaxxGPT สกิลของ MaxxGPT ในแชทยังใช้ได้ตามปกติ", "แพ็กเกจที่ไม่รวมบางฟีเจอร์ แท็บของฟีเจอร์นั้นขึ้นกล่องบอกเหตุพร้อมปุ่มเปิดเว็บ MaxxGPT แท็บอื่นใช้งานได้ตามปกติ (เดิมกดแล้วขึ้นข้อความว่าทำไม่สำเร็จ)"]}, {"version": "0.12.2", "date": "2026-12-05", "notes": ["บัญชีแพ็กเกจทดลองเห็นหน้าล็อกที่บอกเหตุตรง ๆ ว่าแพ็กเกจนี้ยังใช้ Workspace ไม่ได้ พร้อมปุ่มเปิดเว็บ MaxxGPT (เดิมขึ้นกล่องเดียวกับแพ็กเกจหมดอายุที่ให้ต่ออายุหรือติดต่อทีม)", "ปุ่ม “ตรวจอีกครั้ง” บนหน้าล็อกถามบัญชีใหม่ทุกครั้งที่กด เพิ่งต่ออายุหรืออัปเกรดแพ็กเกจแล้ว รอสักครู่แล้วกดได้เลย"]}, {"version": "0.12.1", "date": "2026-12-04", "notes": ["Ad Launcher: แคมเปญยอดขาย (ทุกเป้าหมาย ทั้งไฟล์ใหม่และโพสต์เดิม) สร้างและเผยแพร่ได้แล้ว เดิมบางบัญชีชุดโฆษณาขึ้น “Product set is invalid” ตอนท้าย เพราะ Meta ใส่แคตตาล็อกสินค้าที่ไม่ได้เลือกให้แคมเปญเอง ตอนนี้หน้าเว็บสร้างแคมเปญยอดขายแบบไม่มีแคตตาล็อก และคำสั่งที่คัดลอกให้ Claude ก็ทำแบบเดียวกัน"]}, {"version": "0.12.0", "date": "2026-12-03", "notes": ["Ad Launcher: ใช้โพสต์เดิมของเพจกับเป้าหมาย ยอดขาย · ข้อความ: ยอดซื้อผ่านแชท ได้แล้ว (เดิมใช้ได้แค่ไฟล์ใหม่) โพสต์ที่ยังไม่มีปุ่มจะได้ปุ่ม “ส่งข้อความ” แบบเดียวกับเป้าหมายจำนวนบทสนทนา"]}, {"version": "0.11.2", "date": "2026-12-02", "notes": ["Ad Launcher: ตารางโพสต์ของแต่ละชุดโฆษณา (ขั้น 06) ปรับขนาดคอลัมน์ตามที่ว่างจริง บนจอใหญ่ที่ตารางอยู่คอลัมน์ซ้ายของหน้า 3 ชุดโฆษณาจึงอยู่ครบในกรอบ ไม่ต้องเลื่อนขวาหา"]}, {"version": "0.11.1", "date": "2026-12-01", "notes": ["ข้อมูลวินิจฉัย (Help → วินิจฉัย) กรองเลขและชื่อในบัญชีโฆษณาออกเข้มขึ้น ยังเห็นรหัส error ของ Meta ครบเหมือนเดิม"]}, {"version": "0.11.0", "date": "2026-12-01", "notes": ["Ad Launcher: ใช้โพสต์เดิมของเพจ เลือกได้ว่าโพสต์ไหนอยู่ชุดโฆษณาไหน ด้วยตารางในขั้น 06 (แถวละโพสต์ คอลัมน์ละชุดโฆษณา) · ปุ่มเติมให้: ทุกชุดได้ทุกโพสต์ / แบ่งตามลำดับ / ล้าง · โพสต์เดียวใส่ได้หลายชุด และไม่จำกัดจำนวนโพสต์ต่อชุด (สร้างได้ไม่เกิน 50 โฆษณาต่อครั้งเหมือนเดิม)", "Ad Launcher: รายการโพสต์โหลดทีละ 20 โพสต์ · ขั้น 03 ช่องจำนวนโฆษณาในชุดโฆษณาบอกจำนวนของแต่ละชุดเมื่อไม่เท่ากัน และคำอธิบายย้ายมาอยู่ใต้ช่อง"]}, {"version": "0.10.1", "date": "2026-12-01", "notes": ["ข้อมูลวินิจฉัย (Help → วินิจฉัย) บอกรหัสและข้อความ error จาก Meta พร้อมสิ่งที่หน้าเว็บกำลังทำตอนเกิดปัญหา ทีม MaxxGPT จึงหาสาเหตุได้เร็วขึ้น · หน้าต่างวินิจฉัยโชว์ข้อผิดพลาดล่าสุด 3 รายการ ส่งเป็นภาพหน้าจอก็พอ · ยังไม่มีเลขบัญชี อีเมล หรือชื่อในบัญชีโฆษณาของคุณ"]}, {"version": "0.10.0", "date": "2026-11-30", "notes": ["Ad Launcher: บัญชีที่ Meta เก็บโฆษณาที่สร้างใหม่เป็นฉบับร่าง หน้าจะเผยแพร่ให้ทันทีหลังสร้าง ได้แคมเปญจริงที่หยุดไว้ ไม่ต้องไปกดเผยแพร่เองใน Ads Manager · โฆษณาจากโพสต์เดิมของเพจใช้กับบัญชีแบบนี้ได้แล้ว", "Ad Launcher: ขั้น 01 มีช่องผู้ลงโฆษณา / ผู้ชำระเงินแบบเว็บ MaxxGPT พร้อมสถานะยืนยันธุรกิจ · เมื่อ Meta ขอผู้ลงโฆษณาที่ยืนยันแล้ว (โฆษณาที่ส่งถึงไทย) หน้าจะใช้ธุรกิจที่เลือก ถ้า Meta ไม่รับธุรกิจนั้น จะให้เลือกจากรายชื่อของ Meta ก่อนสร้างต่อ · ถ้าบัญชียังไม่มีผู้ลงโฆษณาที่ยืนยัน จะบอกวิธียืนยันพร้อมลิงก์", "Ad Launcher: ถ้า Facebook Ads ที่ต่อกับ claude.ai เข้าบัญชีที่เลือกไม่ได้ ขั้น 01 จะเตือนทันทีพร้อมวิธีเชื่อมต่อใหม่ ไม่ต้องรอไปรู้ตอนกดสร้าง", "Ad Launcher: ขั้น 02 ช่อง Pixel ขึ้นเฉพาะเป้าหมายที่นับผลด้วย Pixel และเลือกจากรายการในบัญชีได้เลย ไม่ต้องพิมพ์ ID · ปุ่มกับเหตุการณ์เรียงตรงกันแบบ Ads Manager", "Ad Launcher: ข้อผิดพลาดจาก Meta ขึ้นเป็นข้อความของ Meta พร้อมรหัส แทนข้อความดิบที่อ่านยาก", "สิ่งที่อาจเจอ: ครั้งแรกหลังอัปเดต claude.ai อาจถามอนุญาตให้หน้าเว็บใช้ MaxxGPT และ Facebook Ads อีกครั้ง กดอนุญาตเพื่อใช้ต่อ"]}, {"version": "0.9.1", "date": "2026-11-20", "notes": ["แท็บใหม่ Content Angle Ideas: ใส่ข้อมูลสินค้า แล้วให้ Claude หากลุ่มเป้าหมาย คิดไอเดียคอนเทนต์ 2 ชุด (Content Matrix และ Funnel) และเปลี่ยนไอเดียที่เลือกเป็นข้อความขาย บรีฟรูปภาพ และสคริปต์วิดีโอ ตรวจและแก้ได้ทีละขั้น", "Content Angle Ideas: แนบรูปสินค้าได้ Claude ดูรูปเพื่อเขียนบรีฟรูปภาพให้สินค้าในภาพตรงกับของจริง และได้ prompt พร้อมวางใน Gemini หรือ ChatGPT · claude.ai จะถามอนุญาตให้หน้านี้ส่งรูปให้ Claude หนึ่งครั้ง", "Content Angle Ideas: ตั้งขนาดภาพและความยาววิดีโอครั้งเดียวใช้กับทุกไอเดีย และกดร่างคอนเทนต์ทุกไอเดียได้ในปุ่มเดียว · งานบันทึกไว้ ปิดหน้าแล้วกลับมาทำต่อได้ ปุ่มที่จะทำให้ไอเดียที่เลือกหรือคอนเทนต์ที่ร่างไว้หายจะถามก่อนทุกครั้ง"]}, {"version": "0.8.2", "date": "2026-11-18", "notes": ["Interest Finder: ปุ่มบันทึกทับชุดนี้ย้ายมาข้างบันทึกเป็นชุดใหม่ และเปลี่ยนชื่อชุดได้ (เปิดชุด แก้ชื่อ แล้วกดบันทึกทับชุดนี้) · คลิกแถวบนของตะกร้าเพื่อกาง / หุบรายการ"]}, {"version": "0.8.1", "date": "2026-11-13", "notes": ["Ad Launcher: ปุ่ม \"ส่งข้อความ\" และ \"WhatsApp\" เลือกได้เฉพาะเป้าหมายแชท เป้าหมายอื่นจะเป็นสีเทา ถ้าเคยเลือกไว้แล้วเปลี่ยนเป้าหมาย ปุ่มจะกลับเป็นอัตโนมัติ ชุดโฆษณาที่พาคนไปเว็บจึงไม่ถูก Meta ปฏิเสธเพราะปุ่มแชท"]}, {"version": "0.8.0", "date": "2026-11-13", "notes": ["Ad Launcher: รายการเป้าหมายในขั้น 02 ตรงกับ Ads Manager แล้ว ตัดเป้าหมายที่ Meta เลิกใช้หรือสร้างจากหน้านี้ไม่ได้ออก เช่น การกดถูกใจเพจ ฟอร์มลีด การโทร และโปรโมทแอป · หัวช่องเปลี่ยนเป็น \"Performance goal\" ตาม Ads Manager", "Ad Launcher: แต่ละเป้าหมายส่งปลายทางแบบที่ Meta รับ ชุดโฆษณาที่เคยสร้างไม่ผ่านจึงสร้างได้แล้ว เช่น ลูกค้าเป้าหมายนับผลเป็นลีด การมีส่วนร่วมกับโพสต์และวิดีโอสร้างได้ถึงโฆษณา · การเข้าชมแบบการเข้าถึงต้องใส่ลิงก์เว็บ", "Ad Launcher: การมีส่วนร่วม + คอนเวอร์ชันบนเว็บ มีช่องเลือกเหตุการณ์ที่ใช้นับผลใต้ช่อง Pixel ต้องเลือกก่อนกดสร้าง", "Ad Launcher: เป้าหมายวิดีโอต้องใช้ไฟล์วิดีโอทุกโฆษณา ถ้าเลือกรูปหรือวางลิงก์ไฟล์เอง ปุ่มสร้างจะบอกให้เปลี่ยนก่อน", "Ad Launcher: ปุ่ม CTA ใช้คำเดียวกับ Facebook และเพิ่ม \"ไม่ใช้ปุ่ม\" กับ \"ดูรายละเอียด\" สำหรับโฆษณาจากไฟล์ใหม่", "Ad Launcher: เป้าหมายแชทใช้ปุ่มส่งข้อความเสมอ · โฆษณาจากโพสต์เดิมที่ไม่ได้พาคนไปเว็บหรือแชทใช้ปุ่มของโพสต์ ช่องปุ่มขึ้น \"ใช้ปุ่มของโพสต์\" และไม่มีช่องลิงก์"]}, {"version": "0.7.7", "date": "2026-10-30", "notes": ["Creative Fatigue: โฆษณาในบัญชีที่ Meta จำกัด เช่น ค้างชำระ นับเป็นหยุดส่งแล้ว พร้อมบอกเหตุในแถว", "โฆษณาที่หยุดส่งแล้วไม่ประมาณ \"เหลืออีก\" อีกต่อไป", "การ์ด \"ข้อมูลยังไม่พอ\" นับจากโฆษณาที่ใช้จ่ายถึงขั้นต่ำ จึงไม่เป็น 0 ที่ค่าเริ่มต้นอีก ตัวเลขอาจมากกว่าแถวในตาราง", "กราฟ CTR บอกว่าระดับวัดจากค่าเฉลี่ย 3 วันล่าสุด และหัวกราฟพูดถึงเส้นประเฉพาะตอนที่มีเส้น", "คำอธิบาย \"ต้องเปลี่ยนภายในสัปดาห์นี้\" ตรงกับวิธีนับจริงแล้ว"]}, {"version": "0.7.6", "date": "2026-10-29", "notes": ["เปลี่ยนโลโก้ MaxxGPT ที่หัวเว็บเป็นสีขาวให้ตรงกับเว็บ MaxxGPT"]}, {"version": "0.7.5", "date": "2026-10-27", "notes": ["บัญชี MaxxGPT ที่สมัครแล้วแต่ยังไม่ได้ผูกบัญชีโฆษณา (ยังไม่เริ่มทดลองฟรี) หน้าเว็บจะบอกให้ไปเชื่อม Meta และผูกบัญชีโฆษณาที่เว็บ MaxxGPT ก่อน พร้อมปุ่มเปิดเว็บ แทนข้อความว่าแพ็กเกจหมดอายุ · ผูกเสร็จแล้วกดลองอีกครั้งใช้งานได้ทันที"]}, {"version": "0.7.4", "date": "2026-10-26", "notes": ["Ad Launcher: ถ้าดึงไฟล์จาก Google Drive ไม่ได้ หน้าจะบอกว่าต้องเช็กอะไร เช่น บัญชี Google ที่ต่อไว้มองไม่เห็นโฟลเดอร์ หรือยังไม่ได้กดอนุญาตให้ใช้ Google Drive", "ข้อมูลวินิจฉัย (Help → วินิจฉัย) มีข้อผิดพลาดล่าสุดด้วย ส่งให้ทีม MaxxGPT แล้วตรวจหาสาเหตุได้เร็วขึ้น"]}, {"version": "0.7.3", "date": "2026-10-23", "notes": ["Kill Switch: แอด CPAS (แคตตาล็อกที่แชร์) ที่ยิงเพื่อการซื้อ ตัดสินด้วยยอดขาย ต้นทุนต่อยอดขาย และ ROAS จากแคตตาล็อกแล้ว เมื่อเลือก \"เน้นยอดขาย\" · ชุดที่ยิงเพื่อหยิบใส่ตะกร้ายังไม่ถูกตัดสิน"]}, {"version": "0.7.2", "date": "2026-10-23", "notes": ["Creative Fatigue: โฆษณาที่ปิดที่แคมเปญหรือชุดโฆษณา จบแล้ว หรือไม่ผ่านอนุมัติ ไม่ขึ้นเป็นตัวที่ต้องเปลี่ยนแล้ว · ย้ายไปอยู่ใน \"แสดงตัวที่หยุดส่งแล้ว\" พร้อมบอกเหตุผล เช่น ปิดที่แคมเปญ", "สิ่งที่อาจเจอ: เปิดหน้าครั้งแรกหลังอัปเดตอาจมีหน้าต่างขออนุญาตให้ MaxxGPT อ่านสถานะการนำส่งของโฆษณา · ก่อนตาราง Creative Fatigue ขึ้นจะเห็น \"กำลังเช็กสถานะการนำส่ง\" สักครู่"]}, {"version": "0.7.1", "date": "2026-10-21", "notes": ["Kill Switch: คำอธิบายใต้ตารางเกณฑ์ตรงกับการตัดสินแล้ว (ใช้เงินแล้วไม่ได้ผลลัพธ์นับเป็น 0)"]}, {"version": "0.7.0", "date": "2026-10-21", "notes": ["Kill Switch ตั้งเกณฑ์ตามแบบบัญชีได้แล้ว (เน้นยอดขาย ทักแชท หรือลีด) และติ๊กเลือกเฉพาะเกณฑ์ที่จะใช้ · ค่าที่ตั้งเดิมย้ายเข้าตารางใหม่ให้เอง · เปลี่ยนบัญชีแล้วกดปุ่มเดียวใช้เกณฑ์เดิมได้ · เป้าหมายที่ไม่เอามาตัดสินเลือกจากรายการภาษาไทย", "Kill Switch ตัดสินแม่นขึ้น: แอดทักแชทและลีดใช้เกณฑ์ของตัวเอง ไม่โดนเสนอปิดเพราะยอดขายเป็น 0 · ดูเฉพาะแอดที่กำลังส่งโฆษณาอยู่ · ใช้เงินแล้วไม่ได้ผลลัพธ์เลยนับเป็น 0 · ตัวที่ไม่มีข้อมูลให้ตัดสินแยกไว้ให้ดูเอง", "สิ่งที่อาจเจอ: ถ้าเคยตั้งเพดานต้นทุนไว้ แอดคลิก วิดีโอ และแอด CPAS ที่ผลลัพธ์เป็นการหยิบสินค้าใส่ตะกร้าจะไม่ถูกตัดสินแล้ว", "Ad Launcher: เป้าหมายการมีส่วนร่วมเริ่มที่ \"ข้อความ: จำนวนบทสนทนา\"", "เมนู \"เปลี่ยนบัญชี\" ไม่ล้นขอบจอแล้ว"]}, {"version": "0.6.2", "date": "2026-10-20", "notes": ["หลังอัปเดต แถบด้านบนสั้นลง แสดงของใหม่ของรุ่นล่าสุด ส่วนรุ่นก่อนหน้าที่ข้ามมาพับไว้ในบรรทัดเดียว กดดูได้ทีละรุ่น"]}, {"version": "0.6.1", "date": "2026-10-15", "notes": ["แถบแจ้งรุ่นใหม่บอกชัดขึ้นว่าอัปเดตแล้วได้อะไร และข้อมูลที่บันทึกไว้ยังอยู่ครบ · กล่องวิธีอัปเดตไม่แสดงรายการของรุ่นที่ใช้อยู่ปนมาแล้ว อัปเดตเสร็จหน้าจะบอกว่ารุ่นใหม่มีอะไร"]}, {"version": "0.6.0", "date": "2026-10-14", "notes": ["Ad Launcher: ยิงแอดจากโพสต์เดิมของเพจได้แล้ว เลือก \"โพสต์เดิมของเพจ\" ในขั้น 06 แล้วติ๊กโพสต์ที่อยากบูสต์ได้หลายโพสต์ ยอดไลก์ คอมเมนต์ และแชร์รวมอยู่ที่โพสต์เดิม", "Ad Launcher: เลือกได้ว่าทุกชุดโฆษณาได้ทุกโพสต์ หรือแบ่งโพสต์ให้แต่ละชุดโฆษณา · กล่องยืนยันบอกโพสต์ของแต่ละชุดโฆษณา", "Ad Launcher: โฆษณาจากโพสต์สร้างเหมือนโฆษณาจากไฟล์ ใช้ได้ทั้งสองโหมด หน้ารอจน Meta ประมวลผลชุดโฆษณาเสร็จก่อนสร้าง ถ้า Meta ยังไม่พร้อมจะรอแล้วลองใหม่ให้เอง · เว้นชื่อแคมเปญว่างไว้ Claude ตั้งจากโพสต์ที่เลือก", "สิ่งที่อาจเจอ: ครั้งแรกที่ใช้โพสต์เดิม claude.ai จะขออนุญาตให้หน้าใช้เครื่องมือของ MaxxGPT เพิ่ม · โพสต์ที่ Meta ไม่ให้โปรโมต หรือไม่เข้ากับเป้าหมาย (เช่น เป้าหมายวิดีโอแต่เป็นโพสต์รูป) จะเลือกไม่ได้และบอกเหตุผล"]}, {"version": "0.5.0", "date": "2026-10-14", "notes": ["Ad Launcher กลุ่มเป้าหมาย: Claude เลือก interest จากหัวข้อที่ Meta มีจริง คัดตัวที่เข้ากับสินค้าใส่ให้แต่ละชุดโฆษณาพร้อมบอกเหตุผล เอาออกหรือเพิ่มเองได้ · เลือกประเทศได้ · ตั้งกลุ่มคน อายุ และเพศ แยกแต่ละชุดโฆษณาได้ เว้นว่างไว้ Claude คิดให้", "Ad Launcher รูปและแคปชั่น: การ์ดแคปชั่นมีรูปของโฆษณาคู่กับข้อความ วิดีโอแสดงภาพปก · เลือกไฟล์ของแต่ละโฆษณาเอง หรือให้ Claude จับคู่รูปกับชุดโฆษณา · Claude ร่างแคปชั่นโดยดูตัวหนังสือบนรูป ร่างหลายความยาวให้ Meta ลองว่าแบบไหนได้ผล และไม่แต่งตัวเลขหรือคำสัญญาที่บรีฟไม่มี", "Ad Launcher การสร้าง: เลือกได้ในขั้น 02 ว่า \"สร้างแล้วปิดแคมเปญไว้\" (งบเริ่มเดินเมื่อกดเปิดแคมเปญใน Ads Manager) หรือ \"สร้างแล้วเปิดยิงเลย\" · ไม่มีโหมด DRY RUN แล้ว · สร้างได้ครั้งละไม่เกิน 50 โฆษณาและ 50 ชุดโฆษณา หน้ารอจน Meta ประมวลผลแต่ละชุดโฆษณาเสร็จก่อนสร้างโฆษณา ลดโฆษณาที่ติด error", "Ad Launcher ชื่อและกล่องยืนยัน: พิมพ์ชื่อแคมเปญเอง หรือเว้นว่างไว้ให้ Claude ตั้งตอนกดสร้าง · กล่องยืนยันเห็นชื่อแคมเปญ งบ และกลุ่มคนของแต่ละชุดโฆษณาก่อนกด · ชื่อชุดโฆษณาบอกกลุ่มคนของชุดนั้น · ขั้น 04 เป็นภาษาไทย · ปุ่ม \"คัดลอกคำสั่ง\" อยู่ใน \"ดูคำสั่งสำหรับ Claude\" ใต้ปุ่มสร้าง ใช้เมื่อปุ่มสร้างทำไม่ได้ (ปลั๊กอินไม่มีสกิล maxxgpt-artifact-launch แล้ว)", "Interest Finder: \"ค้นด้วย Claude\" ขึ้นตัวที่เข้ากับสินค้าก่อนพร้อมเหตุผล และส่งไป Ad Launcher ได้ถูกประเภท · กดไล่ดูหัวข้อพฤติกรรม ตำแหน่งงาน หรือเหตุการณ์ในชีวิต ได้หัวข้อที่เกี่ยวข้องตรงขึ้น", "แท็บอื่น: Budget Scaling · Kill Switch จำค่าที่ตั้งแยกตามบัญชี ไม่เพิ่มงบซ้ำ และไม่ปิดชุดโฆษณาที่มีคนเปิดกลับเองวันนี้ · Creative Fatigue · Audience Heatmap บอกช่วงวันของข้อมูล เงินเป็นบาท และบอกเมื่อข้อมูลยังไม่พอหรือเป็นข้อมูลเก่า", "สิ่งที่อาจเจอ: ครั้งแรกที่ใช้รูปจาก Google Drive อาจมีหน้าต่างขออนุญาตเพิ่ม · วิดีโอต้องแชร์แบบ \"ทุกคนที่มีลิงก์\" จึงจะเห็นภาพปก · บางบัญชี Meta สร้างเป็นฉบับร่าง ต้องกดเผยแพร่ใน Ads Manager เอง (โหมดปิดแคมเปญไว้ หน้าตั้งแคมเปญให้หยุดไว้ก่อน)"]}, {"version": "0.3.0", "date": "2026-10-04", "notes": ["Ad Launcher: ปุ่ม “สร้างแคมเปญจริง” กลับมาแทนปุ่ม “สั่งให้ Claude สร้าง” หน้าสร้างแคมเปญเองโดยไม่ต้องมีแชทของ Claude เปิดรับ และถามยืนยันหนึ่งครั้งก่อนสร้าง ครั้งแรกจะขออนุญาตให้หน้าสร้างใน Meta ads", "Ad Launcher โหมด CREATE: หยุดไว้แค่แคมเปญ ส่วน ad set และโฆษณาเปิดรอไว้ กดเปิดแคมเปญที่เดียวใน Ads Manager ก็เริ่มยิง", "Ad Launcher: อัปโหลดรูปเข้าบัญชีโฆษณาก่อนเริ่มสร้าง ถ้าไฟล์ใน Drive ไม่ได้แชร์แบบ “ทุกคนที่มีลิงก์” หน้าจะหยุดก่อนสร้างอะไร", "Ad Launcher ขั้น 06: ติ๊กเลือกไฟล์จาก Drive ที่จะใช้ได้ รายการเรียงตามชื่อ มีตัวกรอง ทั้งหมด / รูป / วิดีโอ ตอนเปิดโฟลเดอร์หน้าติ๊กรูปให้ตามจำนวน ad ที่ต้องใช้ แต่ละไฟล์บอกว่าไป ad ไหน ไฟล์น้อยกว่า ad จะวนใช้ซ้ำ · วิดีโอในโฟลเดอร์ไม่ทำให้ปุ่มสร้างหยุดแล้ว เว้นแต่ติ๊กวิดีโอ (สร้างจากวิดีโอได้รอบหน้า)", "Ad Launcher: ตั้งอายุต่ำสุดเกิน 25 ได้แล้ว ตอนเปิด Advantage+ จะใช้ 25 เป็นอายุขั้นต่ำ และส่งช่วงอายุที่ตั้งไว้เป็นคำแนะนำ (Meta ไม่รับอายุขั้นต่ำเกิน 25 เมื่อเปิด Advantage+)", "Ad Launcher เรียงขั้นใหม่ตามลำดับของ Meta เหลือ 6 ขั้น: บัญชีและเพจ · เป้าหมาย · สินค้าและบรีฟ · โครงสร้างและงบ (มีชื่อแคมเปญ) · กลุ่มเป้าหมาย · รูป วิดีโอ และแคปชั่น", "Ad Launcher: แคปชั่นอยู่คู่กับไฟล์ในขั้น 06 โฆษณาละการ์ด (ข้อความหลัก + พาดหัว) แยกแท็บทีละ ad set · ทุกโฆษณาต้องมีข้อความหลัก ยังว่าง = ปุ่มสร้างหยุดและบอกว่า ad ไหน · ปุ่ม Claude ร่างให้ทุก ad หรือเฉพาะที่ว่าง (ยังไม่ได้ดูรูป) · ชื่อแคมเปญอยู่ขั้น 04 ว่างไว้ = “แคมเปญ <วันที่>” มีปุ่มให้ Claude ตั้งชื่อแยก · เลิกเอาบรรทัดแรกของบรีฟไปเป็นชื่อและข้อความโฆษณา", "Ad Launcher ขั้น 03: กล่องบรีฟสูง 5 บรรทัด", "Ad Launcher: ปุ่มสร้างแคมเปญจริงกับปุ่มยืนยันเป็นสีทอง เป็นสีแดงเฉพาะโหมดสร้างแล้วเปิดยิงทันที · ปุ่ม “ให้ Claude ตั้งชื่อ” อยู่ข้างช่องชื่อแคมเปญ", "Ad Launcher ขั้น 06: การ์ดแคปชั่นเรียงแถวละ 2 ใบเมื่อจอกว้างพอ (กว้างใกล้ข้อความในฟีดมือถือ) · กล่องข้อความหลักสูง 5 บรรทัด และขยายตามข้อความได้ถึง 10 บรรทัด", "Ad Launcher: มีหลาย ad set เลือกได้ว่าจะแยกกลุ่มแต่ละ ad set หรือใช้กลุ่มเดียวกันทุก ad set · แยกกลุ่มแล้วแต่ละ ad set เป็นแท็บ แท็บที่เปิดอยู่คือที่รับ interest", "Ad Launcher: ปุ่มเสนอคำค้นค้นให้ทุกคำแล้วเรียงผลให้ · แบบแยกกลุ่ม Claude คิดกลุ่มให้ทุก ad set และติ๊กตัวที่ตรงที่สุดไว้ชุดละไม่เกิน 4 ตัว ชุดที่ไม่เจอจะบอกให้ค้นเอง · ตัวแถมที่ Meta เติมท้ายคำตอบไม่ติดมา หมวดประชากรและพฤติกรรมที่ Meta หาเจอจากคำยังอยู่ · กล่องยืนยันก่อนสร้างแสดงชื่อ interest ของทุกชุด", "Interest Finder: ตัวแถมที่ Meta เติมท้ายคำตอบ (Facebook access, Friends of …, Birthday in …) ซ่อนไว้ก่อน กดชิป “ซ่อนตัวแถมของ Meta” เพื่อดูท้ายรายการ · หมวดประชากรและพฤติกรรมที่ Meta หาเจอจริงไม่ติดป้าย “กว้างทั่วไป” อีก · ใช้ตัวตรวจเดียวกับ Ad Launcher", "Ad Launcher ขั้น 05: ปุ่ม Claude อยู่แถวเดียวกับช่องค้น และลิงก์ “ค้นละเอียดใน Interest Finder ↗” อยู่บรรทัดหัวข้อ (ชี้ค้างไว้จะมีคำอธิบาย) พาบรีฟ (และชื่อกลุ่มของแท็บที่เปิดอยู่) ไปใส่ในช่อง “ให้ Claude หาให้” ของ Interest Finder ไม่ต้องพิมพ์ซ้ำ ติ๊กแล้วกด “ส่งไป Ad Launcher” จะกลับเข้าแท็บที่เปิดอยู่ · ปุ่มเสนอคำค้นกับ Interest Finder ใช้กฎเลือกคำค้นชุดเดียวกัน", "Ad Launcher ขั้น 01: เหลือเมนูบัญชีโฆษณาเมนูเดียว บัญชีเริ่มต้นใน MaxxGPT มีคำว่า “— บัญชีเริ่มต้น” ต่อท้าย ใต้เมนูบอก ID · สกุลเงิน · เขตเวลา เพจก็เลือกได้ทันที (มี “— เพจเริ่มต้น”) · พิมพ์ Account ID หรือ Page ID เองได้จากลิงก์ใต้เมนู · ไม่มีการ์ด ปุ่มใช้บัญชีอื่น และงบขั้นต่ำในขั้นนี้แล้ว (ขั้นงบยังเตือนเหมือนเดิม) · แถบสถานะเรียง MaxxGPT · Meta ads · Google Drive", "ทุกแท็บ: บัญชีที่เลือกไว้จำแค่ระหว่างเปิดหน้านี้ เลือกในแท็บหนึ่งแท็บอื่นยังตาม แต่เปิดหน้าใหม่จะเริ่มที่บัญชีเริ่มต้นใน MaxxGPT เสมอ (เดิมจำข้ามวัน บัญชีที่เคยเลือกเลยบังบัญชีเริ่มต้น)", "Ad Launcher: ช่องบรีฟขอสินค้าและรุ่นในบรรทัดแรก ถ้าบรีฟไม่บอกว่าขายอะไร Claude จะไม่เดาคำค้น interest และหน้าจะบอกให้ใส่สินค้าก่อน", "Ad Launcher: ช่องปุ่ม CTA ย้ายไปอยู่ใต้ลิงก์ปลายทาง ใต้ช่องงบบอกแค่ “ต่อแคมเปญ” หรือ “ต่อ ad set”", "Ad Launcher: ปุ่มสร้างทำโฆษณาวิดีโอได้แล้ว ตอนเปิดโฟลเดอร์ติ๊กไฟล์ตามลำดับชื่อทั้งรูปและวิดีโอ · ตอนสร้างส่งวิดีโอเข้าบัญชีผ่าน Meta แล้วรอจน Meta แปลงไฟล์เสร็จก่อนสร้างแคมเปญ ถ้า Meta ดึงไฟล์ไม่ได้จะส่งผ่าน MaxxGPT แทน ไม่ส่งซ้ำ รอได้ถึง 10 นาที · วิดีโอที่อยู่ในบัญชีแล้ว (ชื่อไฟล์เดียวกัน) ใช้ตัวเดิม · รูปปกใช้ภาพที่ Meta ทำให้ (160×160) · ต้องอนุญาตให้หน้าใช้ tool เพิ่ม 3 ตัว", "Ad Launcher: คำสั่งที่คัดลอกให้ลิงก์ดาวน์โหลดตรงของวิดีโอกับ Drive id และบอกลำดับการส่งวิดีโอทางเดียว (Meta ก่อน MaxxGPT เมื่อ Meta ตอบ error) กันวิดีโอซ้ำในบัญชี", "ถ้าปุ่มหยุดเพราะ error ที่หน้าไม่รู้จัก ให้กด “คัดลอกคำสั่ง” ไปวางในแชทของ Claude"]}, {"version": "0.2.1", "date": "2026-10-04", "notes": ["Ad Launcher: คำสั่งที่ส่งให้ Claude มีอายุและเพศที่ตั้งไว้ในขั้น 05 แล้ว (เดิมไม่ได้ส่งไป Claude ต้องเลือกเอง)", "Ad Launcher: Claude สร้าง ad set แบบ Advantage+ ปิดก่อน แล้วเปิดทีหลัง จึงไม่ติด error เรื่องอายุขั้นต่ำของไทย (1870249) เมื่อใส่ interest"]}, {"version": "0.2.0", "date": "2026-10-03", "notes": ["Ad Launcher เป็นแท็บแรก และ Claude เป็นคนสร้างแคมเปญเมื่อกด “สั่งให้ Claude สร้าง” (หน้าเว็บไม่สร้างเองแล้ว) กด “คัดลอกคำสั่ง” ไปวางในแชทเองก็ได้", "Ad Launcher: เลือกเพจได้โดยไม่ต้องเลือกบัญชีก่อน รายการเพจมาจากที่ผูกไว้ใน MaxxGPT และพิมพ์ Account ID หรือ Page ID เองได้", "Interest Finder: ปุ่ม “ส่งไป Ad Launcher” ส่ง interest ที่เลือกไว้ไปใส่ ad set ใน Ad Launcher", "ทุกแท็บที่มีแถบบัญชีใช้บัญชีเดียวกัน เลือกบัญชีที่แท็บไหน แท็บอื่นเปลี่ยนตาม และเลือกได้เฉพาะบัญชีที่ผูกกับ MaxxGPT", "Kill Switch และ Budget Scaling เปลี่ยนบัญชีได้แล้ว เปลี่ยนแล้วกลับเป็นโหมดวิเคราะห์อย่างเดียวและต้องตรวจใหม่", "Budget Scaling: กด “เพิ่มงบตัวนี้” ทีละแถวได้ และต้องสลับเป็น “พร้อมปรับงบจริง” ก่อนทุกครั้ง เหมือน Kill Switch", "ปุ่ม Help ที่หัวเว็บรวมวิธีอัปเดตกับการวินิจฉัยไว้ที่เดียว"]}, {"version": "0.1.1", "date": "2026-10-03", "notes": ["Audience Heatmap: เลือกดูบัญชีโฆษณาอื่นที่ผูกไว้ใน MaxxGPT ได้จากแถบบัญชี (ปุ่ม “เปลี่ยนบัญชี”) หน้านี้จำบัญชีที่เลือกไว้ให้", "Audience Heatmap: เวลา “อัปเดตล่าสุด” เป็นเวลาที่ MaxxGPT ดึงข้อมูลจาก Meta จริง"]}, {"version": "0.1.0", "date": "2026-10-03", "notes": ["Creative Fatigue: MaxxGPT ดึงผลรายวันและประเมินความล้าให้เอง แท็บนี้ไม่ต้องใช้ connector Meta ads แล้ว และเลือกได้เฉพาะบัญชีโฆษณาที่ผูกไว้ใน MaxxGPT", "Ad Launcher: รายการ “บัญชีอื่น” และเพจ มาจากที่ผูกไว้ใน MaxxGPT", "ถ้าแท็บ Creative Fatigue ขึ้นว่ายังไม่ได้รับอนุญาตให้ใช้เครื่องมือของ MaxxGPT ให้พิมพ์ “อัปเดตเว็บ MaxxGPT” ในแชทของ Claude อีกครั้ง"]}], "updatePhrase": "อัปเดตเว็บ MaxxGPT", "modules": [{"id": "launch", "title": "Ad Launcher", "version": "1.8.2", "placeholder": false, "gated": true, "writes": true, "logic": [], "connectors": {"maxxgpt": {"reads": ["search_interest", "list_ad_accounts", "list_pages", "daily_budget_account", "get_job", "get_video_preview", "list_page_posts", "get_post_preview", "list_advertiser_businesses"], "writes": ["upload_video_from_drive", "create_ad_from_post"]}, "meta": {"reads": ["ads_get_ad_accounts", "ads_get_ad_account_custom_audiences", "ads_get_datasets", "ads_get_ad_entities", "ads_get_ad_videos"], "writes": ["ads_creative_upload_media", "ads_create_campaign", "ads_create_ad_set", "ads_update_entity", "ads_create_creative", "ads_create_ad", "ads_activate_entity"]}, "drive": {"reads": ["search_files", "read_file_content", "download_file_content"], "writes": []}}, "optionalConnectors": ["drive"], "capabilities": ["sample"], "page": true, "sends": {"interest": ["brief"]}, "receives": ["interests"]}, {"id": "interest", "title": "Interest Finder", "version": "1.3.1", "placeholder": false, "gated": true, "writes": false, "logic": [], "connectors": {"maxxgpt": {"reads": ["search_interest", "suggest_interest"], "writes": []}}, "optionalConnectors": [], "capabilities": ["db", "sample", "downloads"], "page": true, "sends": {"launch": ["interests"]}, "receives": ["brief"]}, {"id": "content-angle-ideas", "title": "Content Angle Ideas", "version": "1.0.1", "placeholder": false, "gated": true, "writes": false, "logic": [], "connectors": {}, "optionalConnectors": [], "capabilities": ["sample-images"], "page": true, "sends": {}, "receives": []}, {"id": "heatmap", "title": "Audience Heatmap", "version": "1.1.0", "placeholder": false, "gated": true, "writes": false, "logic": ["heatmap.rank"], "connectors": {"maxxgpt": {"reads": ["get_dashboard_demographics", "get_account_info", "list_ad_accounts"], "writes": []}}, "optionalConnectors": [], "capabilities": ["sample"], "page": true, "sends": {}, "receives": []}, {"id": "fatigue", "title": "Creative Fatigue", "version": "1.3.1", "placeholder": false, "gated": true, "writes": false, "logic": [], "connectors": {"maxxgpt": {"reads": ["list_ad_accounts", "fatigue_report", "get_job", "get_delivery_status"], "writes": []}}, "optionalConnectors": [], "capabilities": ["db"], "page": true, "sends": {}, "receives": []}, {"id": "budget-scaling", "title": "Budget Scaling", "version": "1.1.1", "placeholder": false, "gated": true, "writes": true, "logic": ["budgetscaling.evaluate"], "connectors": {"maxxgpt": {"reads": ["daily_budget_account", "list_ad_accounts", "daily_budget_snapshot", "daily_budget_insights", "get_job"], "writes": ["daily_budget_execute"]}, "meta": {"reads": ["ads_account_get_activity_logs", "ads_get_ad_entities"], "writes": ["ads_update_entity", "ads_activate_entity"]}}, "optionalConnectors": [], "capabilities": ["db"], "page": true, "sends": {}, "receives": []}, {"id": "kill-switch", "title": "Kill Switch", "version": "1.3.1", "placeholder": false, "gated": true, "writes": true, "logic": ["killswitch.candidates"], "connectors": {"maxxgpt": {"reads": ["get_account_info", "list_ad_accounts", "analysis_bad_inbox", "analysis_bad_lead", "analysis_bad_purchase", "daily_budget_insights", "get_job"], "writes": []}, "meta": {"reads": ["ads_get_ad_entities", "ads_account_get_activity_logs"], "writes": ["ads_update_entity"]}}, "optionalConnectors": [], "capabilities": ["db"], "page": true, "sends": {}, "receives": []}]});</script>
